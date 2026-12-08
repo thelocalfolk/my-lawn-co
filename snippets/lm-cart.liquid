@@ -1,0 +1,22 @@
+{%- comment -%}
+  12 Days of Lawnmas line in the cart drawer (progress to today's gift, or today's offer).
+  Rendered under the cart heading in snippets/cart-drawer.liquid; text filled by assets/lawnmas.js.
+  data-paid = cart subtotal of paid items (gift lines are $0), data-bundle = a bundle is in the cart,
+  data-rescue = how many Rescue are in the cart.
+{%- endcomment -%}
+{%- if settings.lm_enable and cart.item_count > 0 -%}
+  {%- liquid
+    assign lm_bundles = 'complete-lawn-health-bundle,healthy-leaf-bundle,healthy-soil-bundle,grow-thrive-bundle,grow-rescue-bundle' | split: ','
+    assign lm_has_bundle = false
+    assign lm_rescue = 0
+    for item in cart.items
+      if lm_bundles contains item.product.handle
+        assign lm_has_bundle = true
+      endif
+      if item.product.handle == 'rescue-dog-wee-repair'
+        assign lm_rescue = lm_rescue | plus: item.quantity
+      endif
+    endfor
+  -%}
+  <div class="lm-cart" data-lm-cart data-paid="{{ cart.items_subtotal_price }}" data-bundle="{{ lm_has_bundle }}" data-rescue="{{ lm_rescue }}" hidden></div>
+{%- endif -%}
