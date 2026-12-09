@@ -173,7 +173,12 @@
       }
       if (cal) cal.addEventListener('click', function (ev) {
         var b = ev.target.closest('.lm-cal__peek');
-        if (b) b.closest('.lm-cal__day').classList.toggle('lm-peek');
+        if (b) { var li = b.closest('.lm-cal__day'); if (!li.classList.contains('lm-peek')) jingle(); li.classList.toggle('lm-peek'); return; }
+        // today's door: tap to swing it shut and open again, with a jingle
+        if (ev.target.closest('.lm-cal__day--now .lm-cal__box')) {
+          el.classList.remove('lm-open');
+          setTimeout(function () { el.classList.add('lm-open'); jingle(); }, 420);
+        }
       });
       el.hidden = false;
       // swing today's door open once the hero is on screen
@@ -321,6 +326,34 @@
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML = li;
     host.appendChild(el);
+  }
+  // A short sleigh-bell jingle when a door is opened (only ever after a click, so browsers allow the sound).
+  var jctx = null, jbuf = null;
+  function jingle() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      jctx = jctx || new AC(); if (jctx.state === 'suspended') jctx.resume();
+      if (!jbuf) {
+        var sr = jctx.sampleRate, len = Math.floor(sr * 1.1), d;
+        jbuf = jctx.createBuffer(1, len, sr); d = jbuf.getChannelData(0);
+        // four quick shakes, each a cluster of tiny bells (inharmonic partials, fast decay) plus a little rattle
+        [[0, 1], [0.14, 0.6], [0.28, 0.85], [0.5, 0.45]].forEach(function (sh) {
+          for (var n = 0; n < 9; n++) {
+            var st = Math.floor(sr * (sh[0] + Math.random() * 0.045)), f0 = 2400 + Math.random() * 3200, amp = sh[1] * (0.5 + Math.random() * 0.5), ph = Math.random() * 6.28;
+            var parts = [[1, 1, 9 + Math.random() * 6], [1.52, 0.55, 14], [2.13, 0.35, 18], [2.74, 0.2, 24]];
+            for (var i = st; i < len; i++) {
+              var t = (i - st) / sr, s = 0;
+              for (var k = 0; k < 4; k++) s += parts[k][1] * Math.exp(-parts[k][2] * t) * Math.sin(6.2832 * f0 * parts[k][0] * t + ph * k);
+              d[i] += s * amp * 0.1;
+            }
+            for (var r = 0; r < sr * 0.012 && st + r < len; r++) d[st + r] += (Math.random() * 2 - 1) * 0.1 * amp * (1 - r / (sr * 0.012));
+          }
+        });
+      }
+      var src = jctx.createBufferSource(), g = jctx.createGain();
+      src.buffer = jbuf; src.playbackRate.value = 0.95 + Math.random() * 0.1; g.gain.value = 0.35;
+      src.connect(g); g.connect(jctx.destination); src.start();
+    } catch (e) {}
   }
   function render() { bar(); hero(); strip(); prices(); cartLine(); lights(); }
   var queued = false;

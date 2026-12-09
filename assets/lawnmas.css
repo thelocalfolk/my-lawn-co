@@ -178,3 +178,4 @@
 .lm-cal__win--soon small { font-size: clamp(9px, .85vw, 12px); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #09552B; }
 @media (max-width: 989px) { .lm-cal__win--soon b { font-size: 30px; filter: blur(3px); } .lm-cal__win--soon small { font-size: 7.5px; } }
 .lm-cal__day--next:not(.lm-peek) .lm-cal__door--shut { box-shadow: inset 0 0 0 1px rgba(113, 194, 122, .35); }
+.lm-cal__day--now .lm-cal__box { cursor: pointer; }
