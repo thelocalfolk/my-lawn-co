@@ -343,9 +343,36 @@
         o.connect(g); g.connect(gain); o.start(t); o.stop(t + Math.max(d, 0.25) * 1.7);
       });
     }
+    // Sleigh bells: short bursts of bright, filtered noise on every half beat (louder on the beat).
+    var noise = null;
+    function sleigh(t, v) {
+      if (!noise) {
+        noise = ctx.createBuffer(1, ctx.sampleRate * 0.4, ctx.sampleRate);
+        var d = noise.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      for (var k = 0; k < 3; k++) {
+        var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), tt = t + k * 0.022;
+        s.buffer = noise; f.type = 'bandpass'; f.frequency.value = 7000 + Math.random() * 3000; f.Q.value = 2.5;
+        g.gain.setValueAtTime(0.0001, tt);
+        g.gain.exponentialRampToValueAtTime(v * (1 - k * 0.25), tt + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.16);
+        s.connect(f); f.connect(g); g.connect(gain); s.start(tt, Math.random() * 0.2, 0.2);
+      }
+    }
+    // A little glockenspiel sparkle an octave up on the melody.
+    function chime(f, t) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = f * 4;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      o.connect(g); g.connect(gain); o.start(t); o.stop(t + 0.55);
+    }
     function loop() {
       var t = ctx.currentTime + 0.05, total = 0;
-      song.forEach(function (n) { if (n[0] !== 'R') bell(N[n[0]], t + total, n[1] * BEAT); total += n[1] * BEAT; });
+      song.forEach(function (n) { if (n[0] !== 'R') { bell(N[n[0]], t + total, n[1] * BEAT); chime(N[n[0]], t + total); } total += n[1] * BEAT; });
+      for (var b = 0; b < total / BEAT * 2; b++) sleigh(t + b * BEAT / 2, b % 2 ? 0.35 : 0.8);
       timer = setTimeout(loop, total * 1000);
     }
     function start() {
