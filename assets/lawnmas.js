@@ -264,7 +264,7 @@
         else if (rescues === 2) msg = 'Add 1 more Rescue and it’s <strong>free</strong>';
         else msg = 'Buy 2 Rescues, get 1 free today';
       } else if (day.mystery) {
-        msg = 'Order today and we’ll email you a mystery code for your next order';
+        msg = 'Use code <strong>MYSTERYCODE</strong> for 15% off everything today';
       } else if (day.sale) {
         msg = day.bar + ' today. Applied automatically at checkout.';
       }
