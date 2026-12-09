@@ -134,17 +134,24 @@
       var img = q('[data-lm-photo]');
       if (img && photos[day.n - 1]) { img.src = photos[day.n - 1]; img.style.objectPosition = day.pos || 'center'; img.alt = day.title; }
       if (day.n >= 10) el.classList.add('lm-hero--2digit');
-      // calendar: opened doors show their photo, later doors stay wrapped so the offer is a surprise
+      // calendar grid: today's door stands open on a photo, past days show the deal, later days stay closed
       var cal = q('[data-lm-cal]');
       if (cal) {
+        var gift = '<svg class="lm-cal__gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg>';
         cal.innerHTML = LM.days.map(function (d) {
           var state = d.n < day.n ? 'past' : d.n === day.n ? 'now' : 'next';
-          var label = state === 'past' ? 'Opened' : state === 'now' ? 'Today' : (d.n === day.n + 1 ? 'Tomorrow' : dayDate(d.n));
-          var short = d.n === day.n + 1 ? 'Next' : label.replace(/^\w+ /, '');
-          var bg = state === 'next' ? '' : ' style="background-image:url(' + esc(photos[d.n - 1] || '') + ')"';
-          return '<li class="lm-cal__day lm-cal__day--' + state + '"' + (state === 'now' ? ' aria-current="date"' : '') + bg + '>' +
-            '<span class="lm-cal__leaf"><span class="lm-cal__n">' + d.n + '</span></span>' +
-            '<span class="lm-cal__msg"><span class="lm-cal__long">' + esc(label) + '</span><span class="lm-cal__short">' + esc(short) + '</span></span></li>';
+          var date = dayDate(d.n).split(' ')[1];
+          var inner;
+          if (state === 'now') {
+            inner = '<span class="lm-cal__box"><span class="lm-cal__win" style="background-image:url(' + esc(photos[d.n - 1] || '') + ');background-position:' + esc(d.pos || 'center') + '"></span>' +
+              '<span class="lm-cal__door"><b>' + date + '</b></span></span><span class="lm-cal__tag">' + esc(d.tag || 'Today') + '</span>';
+          } else if (state === 'past') {
+            inner = '<span class="lm-cal__date">' + date + '</span><span class="lm-cal__what"><s>' + esc(d.tag || '') + '</s></span>';
+          } else {
+            inner = '<span class="lm-cal__date">' + date + '</span>' + gift;
+          }
+          return '<li class="lm-cal__day lm-cal__day--' + state + (d.n % 4 === 1 ? ' lm-cal__day--edge' : '') + '"' + (state === 'now' ? ' aria-current="date"' : '') +
+            ' aria-label="' + esc(dayDate(d.n) + (state === 'past' ? ', opened' : state === 'now' ? ', today: ' + (d.tag || '') : '')) + '">' + inner + '</li>';
         }).join('');
       }
       el.hidden = false;
@@ -204,10 +211,10 @@
         box.innerHTML = '<span class="bf-price__now">' + from + money(sale(was, day.sale.pct)) + '</span><s class="bf-price__was">' + money(was) + '</s><span class="bf-price__tag">' + day.sale.pct + '% OFF TODAY</span>';
         price.appendChild(box);
         price.classList.add('bf-sale-on');
-      } else if (day.tag && matches(day.tag, handle) && !price.querySelector('.lm-tag')) {
+      } else if (day.priceTag && matches(day.priceTag, handle) && !price.querySelector('.lm-tag')) {
         var tag = document.createElement('span');
         tag.className = 'bf-price__tag lm-tag';
-        tag.textContent = day.tag.text;
+        tag.textContent = day.priceTag.text;
         price.appendChild(tag);
       }
     }
