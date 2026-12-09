@@ -28,6 +28,8 @@
       capture one
         echo '"' | append: k | append: '":{"variant":'
         echo gp.selected_or_first_available_variant.id
+        echo ',"pid":'
+        echo gp.id
         echo ',"price":'
         echo gp.selected_or_first_available_variant.price
         echo ',"title":'
@@ -74,7 +76,7 @@
         priceTag: { text: '15% OFF WITH CODE MYSTERYCODE', only: 'all' }, mystery: true },
       { n: 7, tag: 'Free Thrive', pos: 'center 40%', look: 'leaf', title: 'Spend $150, get a free Thrive.', text: 'Orders over $150 get a free Thrive Liquid Fertiliser.',
         bar: 'Spend $150, get a free Thrive', cta: 'Shop now', url: '/collections/all',
-        gift: { key: 'thrive', min: 15000 } },
+        gift: { key: 'thrive', min: 15000, paid: true } },
       { n: 8, tag: '3 for 2', pos: 'center 45%', look: 'sky', title: 'Buy 2 Rescues, get 1 free.', text: 'Three Rescue Dog Wee Repair for the price of two.',
         bar: 'Buy 2 Rescues, get 1 free', cta: 'Shop Rescue', url: '/products/rescue-dog-wee-repair',
         priceTag: { text: 'BUY 2, GET 1 FREE', only: 'rescue' }, rescueThree: true },
@@ -83,7 +85,7 @@
         sale: { pct: 20, only: ['complete-lawn-health-bundle'] } },
       { n: 10, tag: 'Free Rescue', pos: 'center 45%', look: 'dark', title: 'Spend $200, get a free Rescue.', text: 'We’ll add a Rescue Dog Wee Repair to orders over $200.',
         bar: 'Spend $200, get a free Rescue', cta: 'Shop now', url: '/collections/all',
-        gift: { key: 'rescue', min: 20000 } },
+        gift: { key: 'rescue', min: 20000, paid: true } },
       { n: 11, reveal: '$20 voucher|with any bundle', tag: '$20 back', pos: 'center 55%', look: 'leaf', title: 'Buy a bundle, get $20.', text: 'Every bundle comes with a $20 voucher for your next order.',
         bar: 'Buy any bundle, get a $20 voucher', cta: 'Shop bundles', url: '/collections/our-full-lawn-care-range',
         gift: { key: 'voucher', needs: 'bundle' } },

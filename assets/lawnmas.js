@@ -367,8 +367,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
   // ---- free gifts in the cart ---------------------------------------------------------
-  // Adds the day's $0 gift product (qty 1, property _lm_gift) while the cart qualifies, removes it when not.
-  // Only $0 products are ever added, so nobody can be charged for a gift.
+  // Adds the day's gift (qty 1, property _lm_gift) while the cart qualifies, removes it when not.
+  // Gifts are $0 products, or real products (g.paid) made free by a Shopify automatic discount; check()
+  // takes a real-product gift back out if the discount isn't making it free.
   runGifts(day);
   function runGifts(day) {
     var GIFT = '_lm_gift';
@@ -381,14 +382,34 @@
     var running = false, again = false;
 
     function isGift(item) { return item.properties && item.properties[GIFT]; }
+    // Real products as gifts (Thrive, Rescue: g.paid) are made free by a Shopify automatic discount.
+    // If that discount isn't taking the full price off, the gift comes straight back out and isn't
+    // added again this visit, so nobody is ever charged for a "free" gift.
+    var FAIL = 'lm_gift_fail_' + (giftDay ? giftDay.n : 0);
+    function failed() { try { return sessionStorage.getItem(FAIL) === '1'; } catch (e) { return false; } }
+    function fail() { try { sessionStorage.setItem(FAIL, '1'); } catch (e) {} console.warn('[lawnmas gifts] the free-gift discount is not applying, so the gift was taken out'); }
+    function check() {
+      if (!g || !g.paid) return;
+      return nativeFetch(base + 'cart.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).then(function (cart) {
+        var v = Number(product.variant), off = 0, lines = [];
+        cart.items.forEach(function (it) { if (it.variant_id === v) { off += it.original_line_price - it.final_line_price; if (isGift(it)) lines.push(it.key); } });
+        if (!lines.length || off >= Number(product.price)) return;
+        fail();
+        var u = {}; lines.forEach(function (k) { u[k] = 0; });
+        return post('cart/update.js', { updates: u });
+      });
+    }
     function post(path, body) {
       return nativeFetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
     }
     function wanted(cart) {
-      if (!product || Number(product.price) > 0) return null;
+      if (!product || (Number(product.price) > 0 && !g.paid)) return null;
+      if (g.paid && failed()) return null;
       var paid = cart.items.filter(function (it) { return !isGift(it) && !(it.properties && it.properties._bf_gift); });
       if (!paid.length) return null;
-      var subtotal = paid.reduce(function (s, it) { return s + it.final_line_price; }, 0);
+      // for a real-product gift, Shopify's discount doesn't count the gift product itself toward the spend
+      // (e.g. Thrive in the cart doesn't count toward $150 on Day 7), so leave it out here too
+      var subtotal = paid.reduce(function (s, it) { return s + (g.paid && it.product_id === Number(product.pid) ? 0 : it.final_line_price); }, 0);
       if (g.min && subtotal < g.min) return null;
       if (g.needs === 'bundle' && !paid.some(function (it) { return LM.bundles.indexOf(it.handle) !== -1; })) return null;
       return Number(product.variant);
@@ -412,7 +433,7 @@
             var props = {}; props[GIFT] = 'Lawnmas day ' + giftDay.n;
             p = p.then(function () { return post('cart/add.js', { items: [{ id: want, quantity: 1, properties: props }] }); });
           }
-          return p.then(function () { if (changed) return refresh(); });
+          return p.then(function () { if (want) return check(); }).then(function () { if (changed || (g && g.paid && failed())) return refresh(); });
         })
         .catch(function (e) { console.error('[lawnmas gifts]', e); })
         .then(function () { running = false; if (again) { again = false; sync(); } });
