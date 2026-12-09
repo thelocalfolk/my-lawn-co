@@ -119,34 +119,35 @@
       var el = els[i];
       el.setAttribute('data-lm-ready', '1');
       var q = function (s) { return el.querySelector(s); };
+      var photos = JSON.parse(el.getAttribute('data-lm-photos') || '[]');
       q('[data-lm-daynum]').textContent = day.n;
-      q('[data-lm-title]').textContent = day.title.replace(/ (\S+)$/, ' $1');
+      q('[data-lm-doornum]').textContent = day.n;
+      q('[data-lm-title]').textContent = day.title.replace(/ (\S+)$/, '\u00a0$1');
       q('[data-lm-text]').textContent = day.text;
+      q('[data-lm-tag]').textContent = day.tag || '';
+      q('[data-lm-date]').textContent = dayDate(day.n);
       var x = xmasLine(clock());
       var xe = q('[data-lm-xmas]');
       if (xe) { xe.textContent = x; xe.hidden = !x; }
       var a = q('[data-lm-cta]'); a.textContent = day.cta; a.href = day.url;
-      var img = q('[data-lm-art]');
-      if (img) {
-        var srcs = JSON.parse(el.getAttribute('data-lm-arts') || '[]');
-        if (srcs[day.n - 1]) img.src = srcs[day.n - 1];
-        img.alt = day.title;
-      }
-      // calendar: past days done, today open, future days wrapped
+      var img = q('[data-lm-photo]');
+      if (img && photos[day.n - 1]) { img.src = photos[day.n - 1]; img.style.objectPosition = day.pos || 'center'; img.alt = day.title; }
+      if (day.n >= 10) el.classList.add('lm-hero--2digit');
+      // calendar: opened doors show their photo, later doors stay wrapped so the offer is a surprise
       var cal = q('[data-lm-cal]');
       if (cal) {
-        var html = '';
-        LM.days.forEach(function (d) {
+        cal.innerHTML = LM.days.map(function (d) {
           var state = d.n < day.n ? 'past' : d.n === day.n ? 'now' : 'next';
-          var body = state === 'past' ? '<span class="lm-cal__msg">Missed it</span>'
-            : state === 'now' ? '<span class="lm-cal__msg">Today</span>'
-            : '<span class="lm-cal__msg">' + (d.n === day.n + 1 ? 'Tomorrow' : esc(dayDate(d.n))) + '</span>';
-          html += '<li class="lm-cal__day lm-cal__day--' + state + '"' + (state === 'now' ? ' aria-current="date"' : '') + '>' +
-            '<span class="lm-cal__n">' + d.n + '</span>' + body + '</li>';
-        });
-        cal.innerHTML = html;
+          var label = state === 'past' ? 'Opened' : state === 'now' ? 'Today' : (d.n === day.n + 1 ? 'Tomorrow' : dayDate(d.n));
+          var bg = state === 'next' ? '' : ' style="background-image:url(' + esc(photos[d.n - 1] || '') + ')"';
+          return '<li class="lm-cal__day lm-cal__day--' + state + '"' + (state === 'now' ? ' aria-current="date"' : '') + bg + '>' +
+            '<span class="lm-cal__leaf"><span class="lm-cal__n">' + d.n + '</span></span>' +
+            '<span class="lm-cal__msg">' + esc(label) + '</span></li>';
+        }).join('');
       }
       el.hidden = false;
+      // swing today's door open once the hero is on screen
+      requestAnimationFrame(function () { setTimeout(function () { el.classList.add('lm-open'); }, 350); });
     }
   }
 
