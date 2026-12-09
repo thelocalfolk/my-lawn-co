@@ -890,7 +890,7 @@
         "text": "RESCUE greens up yellow urine burn from the first spray, then helps the grass underneath recover. Made by a greenskeeper with 39 years on the tools.",
         "button_label": "Shop RESCUE",
         "button_url": "shopify://products/rescue-dog-wee-repair",
-        "button2_label": "Take the 30-second lawn quiz",
+        "button2_label": "",
         "button2_url": "",
         "tick1": "Safe for pets",
         "tick2": "100% Australian",
@@ -1043,7 +1043,7 @@
       "settings": {
         "eyebrow": "SHOP BY PROBLEM",
         "heading": "What's your lawn's biggest problem?",
-        "link_label": "Not sure? Take the quiz",
+        "link_label": "",
         "link_url": ""
       }
     },
@@ -1246,7 +1246,8 @@
         "text": "Answer three quick questions and we'll send your fix, plus 10% off your first order.",
         "button_label": "Start the lawn quiz",
         "button_url": ""
-      }
+      },
+      "disabled": true
     },
     "mlc_faq": {
       "type": "mlc-faq",
