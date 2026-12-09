@@ -1,0 +1,65 @@
+{%- comment -%} Everyday homepage: big customer quote, before/after photos and three short reviews. {%- endcomment -%}
+{{ 'mlc-home.css' | asset_url | stylesheet_tag }}
+<section class="mlc mlc-results mlc__pad">
+  <div class="mlc__wrap">
+    <div class="mlc-results__head">
+      {%- if section.settings.eyebrow != blank -%}<span class="mlc__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="mlc__h2">{{ section.settings.quote }}</h2>
+      {%- if section.settings.quote_by != blank -%}<span class="mlc-results__by">{{ section.settings.quote_by }}</span>{%- endif -%}
+    </div>
+    <div class="mlc-results__row">
+      <figure class="mlc-results__img">
+        {%- render 'mlc-img', image: section.settings.before, asset: 'mlc-home-before.jpg', alt: section.settings.before_alt, sizes: '(min-width: 990px) 320px, 50vw' -%}
+        <span class="mlc-results__label">{{ section.settings.before_label }}</span>
+      </figure>
+      <figure class="mlc-results__img">
+        {%- render 'mlc-img', image: section.settings.after, asset: 'mlc-home-after.jpg', alt: section.settings.after_alt, sizes: '(min-width: 990px) 320px, 50vw' -%}
+        <span class="mlc-results__label mlc-results__label--after">{{ section.settings.after_label }}</span>
+      </figure>
+      <div class="mlc-results__reviews">
+        {%- for block in section.blocks -%}
+          <blockquote class="mlc-results__review" {{ block.shopify_attributes }}>
+            <span class="visually-hidden">5 out of 5 stars</span>{%- render 'mlc-icon', name: 'stars' -%}
+            <p>“{{ block.settings.text }}”</p>
+            <cite>{{ block.settings.name }}</cite>
+          </blockquote>
+        {%- endfor -%}
+        {%- if section.settings.link_label != blank -%}
+          <a class="mlc__link" href="{{ section.settings.link_url | default: '/products/rescue-dog-wee-repair' }}">{{ section.settings.link_label }} →</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MLC results + reviews",
+  "tag": "div",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "REAL LAWNS, REAL RESULTS" },
+    { "type": "textarea", "id": "quote", "label": "Big quote", "default": "“I've tried dog rocks and every remedy out there. This is a total game changer.”" },
+    { "type": "text", "id": "quote_by", "label": "Quote by", "default": "Jack P., verified buyer" },
+    { "type": "image_picker", "id": "before", "label": "Before photo" },
+    { "type": "text", "id": "before_label", "label": "Before label", "default": "BEFORE" },
+    { "type": "text", "id": "before_alt", "label": "Before photo description", "default": "Lawn with a yellow dog wee patch, before RESCUE" },
+    { "type": "image_picker", "id": "after", "label": "After photo" },
+    { "type": "text", "id": "after_label", "label": "After label", "default": "AFTER RESCUE" },
+    { "type": "text", "id": "after_alt", "label": "After photo description", "default": "The same lawn recovered and green, after RESCUE" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read all RESCUE reviews" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Review" },
+        { "type": "text", "id": "name", "label": "Name" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "MLC results + reviews", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

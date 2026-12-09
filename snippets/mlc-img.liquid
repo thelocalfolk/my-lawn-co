@@ -1,0 +1,13 @@
+{%- comment -%}
+  Image for the everyday homepage sections: the picked image if there is one, else a theme asset (e.g. mlc-home-dave.jpg).
+  Params: image (image_picker value), asset (file name in assets/), alt, sizes, loading ('lazy' default)
+{%- endcomment -%}
+{%- liquid
+  assign img_alt = alt | default: image.alt | escape
+  assign img_loading = loading | default: 'lazy'
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 1600 | image_tag: widths: '400, 600, 800, 1000, 1200, 1600', sizes: sizes, alt: img_alt, loading: img_loading }}
+{%- elsif asset != blank -%}
+  <img src="{{ asset | asset_url }}" alt="{{ img_alt }}" loading="{{ img_loading }}" width="1200" height="900">
+{%- endif -%}

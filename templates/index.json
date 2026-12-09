@@ -4,16 +4,6 @@
       "type": "lm-hero",
       "settings": {}
     },
-    "bf_hero": {
-      "type": "bf-hero",
-      "settings": {
-        "accent": "#7FA3CB",
-        "overlay": 50,
-        "secondary_label": "Shop RESCUE",
-        "secondary_url": "shopify://products/rescue-dog-wee-repair"
-      },
-      "disabled": true
-    },
     "ss_hero_33_Q7Aj6r": {
       "type": "ss-hero-33",
       "disabled": true,
@@ -370,7 +360,8 @@
         "full_width": true,
         "content_width": 120,
         "border_thickness": 0
-      }
+      },
+      "disabled": true
     },
     "featured_collection_44nqHp": {
       "type": "featured-collection",
@@ -399,7 +390,8 @@
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
-      }
+      },
+      "disabled": true
     },
     "ss_image_with_text_5_HQFfmh": {
       "type": "ss-image-with-text-5",
@@ -516,7 +508,8 @@
         "content_width": 130,
         "border_thickness": 0,
         "lazy": true
-      }
+      },
+      "disabled": true
     },
     "ss_before_after_image_4_AfAePF": {
       "type": "ss-before-after-image-4",
@@ -632,7 +625,8 @@
         "content_width": 120,
         "border_thickness": 0,
         "lazy": true
-      }
+      },
+      "disabled": true
     },
     "ss_image_with_text_5_Kr8iGj": {
       "type": "ss-image-with-text-5",
@@ -749,7 +743,8 @@
         "content_width": 130,
         "border_thickness": 0,
         "lazy": true
-      }
+      },
+      "disabled": true
     },
     "ss_image_with_text_5_iXBgKr": {
       "type": "ss-image-with-text-5",
@@ -866,7 +861,8 @@
         "content_width": 130,
         "border_thickness": 0,
         "lazy": true
-      }
+      },
+      "disabled": true
     },
     "featured_blog_6jPwqz": {
       "type": "featured-blog",
@@ -881,14 +877,435 @@
         "show_date": false,
         "show_author": false,
         "show_view_all": true,
-        "padding_top": 60,
+        "padding_top": 0,
         "padding_bottom": 60
+      }
+    },
+    "mlc_hero": {
+      "type": "mlc-hero",
+      "settings": {
+        "overlay": 45,
+        "proof": "4.8/5 on RESCUE · Join 130,000+ Aussie lawn lovers",
+        "heading": "Dog wee patches gone. Green lawn back.",
+        "text": "RESCUE greens up yellow urine burn from the first spray, then helps the grass underneath recover. Made by a greenskeeper with 39 years on the tools.",
+        "button_label": "Shop RESCUE",
+        "button_url": "shopify://products/rescue-dog-wee-repair",
+        "button2_label": "Take the 30-second lawn quiz",
+        "button2_url": "",
+        "tick1": "Safe for pets",
+        "tick2": "100% Australian",
+        "tick3": "Works on all lawn types"
+      }
+    },
+    "mlc_trust": {
+      "type": "mlc-trust",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "paw",
+            "text": "Safe for pets & lawns"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "pin",
+            "text": "100% Australian"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "text": "Eco-friendly & sustainable"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "award",
+            "text": "Greenskeeper formulated"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {}
+    },
+    "mlc_best_sellers": {
+      "type": "mlc-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "rescue-dog-wee-repair",
+            "badge": "#1 BEST SELLER",
+            "highlight": false
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "thrive-liquid-fertiliser",
+            "badge": "",
+            "highlight": false
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "grow-granular-fertiliser",
+            "badge": "",
+            "highlight": false
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "the-ultimate-lawn-program-a-yearly-lawn-care-program",
+            "badge": "",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "eyebrow": "BEST SELLERS",
+        "heading": "What Aussie lawns are buying",
+        "text": "",
+        "link_label": "Shop all products",
+        "link_url": "shopify://collections/our-full-lawn-care-range",
+        "show_rating": true,
+        "padding_top": 88,
+        "padding_bottom": 0
+      }
+    },
+    "mlc_problems": {
+      "type": "mlc-problems",
+      "blocks": {
+        "problem_1": {
+          "type": "problem",
+          "settings": {
+            "asset": "mlc-home-before.jpg",
+            "tag": "MOST COMMON",
+            "title": "Dog wee patches",
+            "fix": "RESCUE Dog Wee Repair",
+            "url": "shopify://products/rescue-dog-wee-repair"
+          }
+        },
+        "problem_2": {
+          "type": "problem",
+          "settings": {
+            "asset": "mlc-home-pale.jpg",
+            "tag": "",
+            "title": "Pale or thin lawn",
+            "fix": "Grow & Thrive Bundle",
+            "url": "shopify://products/grow-thrive-bundle"
+          }
+        },
+        "problem_3": {
+          "type": "problem",
+          "settings": {
+            "asset": "mlc-home-dry.jpg",
+            "tag": "",
+            "title": "Dry patches that won't wet",
+            "fix": "Vital Wetting Agent",
+            "url": "shopify://products/vital-wetting-agent"
+          }
+        },
+        "problem_4": {
+          "type": "problem",
+          "settings": {
+            "asset": "mlc-home-soil.jpg",
+            "tag": "",
+            "title": "Tired, compacted soil",
+            "fix": "Healthy Soil Bundle",
+            "url": "shopify://products/healthy-soil-bundle"
+          }
+        }
+      },
+      "block_order": [
+        "problem_1",
+        "problem_2",
+        "problem_3",
+        "problem_4"
+      ],
+      "settings": {
+        "eyebrow": "SHOP BY PROBLEM",
+        "heading": "What's your lawn's biggest problem?",
+        "link_label": "Not sure? Take the quiz",
+        "link_url": ""
+      }
+    },
+    "mlc_rescue": {
+      "type": "mlc-feature-product",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "bold": "Instant colour",
+            "text": "hides yellow patches from the first spray"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "bold": "Real repair",
+            "text": "helps stressed turf recover and grow back stronger"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "bold": "Pet safe,",
+            "text": "so the dogs can get straight back on the grass"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "product": "rescue-dog-wee-repair",
+        "eyebrow": "OUR HERO PRODUCT",
+        "heading": "RESCUE Dog Wee Repair",
+        "start_on_subscribe": true,
+        "default_plan": "8 Weeks",
+        "sub_note": "Delivered every 6, 8 or 12 weeks. Skip or cancel anytime.",
+        "note": "Most customers reorder around 8 weeks, which is why we suggest the 8-week plan."
+      }
+    },
+    "mlc_results": {
+      "type": "mlc-results",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "text": "I look after golden retrievers and my lawn was dying, now it's healthy and green again!",
+            "name": "K.B."
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "text": "Camouflages the yellow patches immediately. Really happy, will re-order when I run out.",
+            "name": "Helen"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "text": "Even my gardener noticed the difference.",
+            "name": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "eyebrow": "REAL LAWNS, REAL RESULTS",
+        "quote": "“I've tried dog rocks and every remedy out there. This is a total game changer.”",
+        "quote_by": "Jack P., verified buyer",
+        "before": "shopify://shop_images/IMG_2918.jpg",
+        "before_label": "BEFORE",
+        "before_alt": "Lawn with a yellow dog wee patch, before RESCUE",
+        "after": "shopify://shop_images/IMG_2919.jpg",
+        "after_label": "AFTER RESCUE",
+        "after_alt": "The same lawn recovered and green, after RESCUE",
+        "link_label": "Read all RESCUE reviews",
+        "link_url": "shopify://products/rescue-dog-wee-repair"
+      }
+    },
+    "mlc_how": {
+      "type": "mlc-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Mix",
+            "text": "Add RESCUE to your sprayer at the rate on the pack."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Spray the patch",
+            "text": "Cover the yellow patch and a little around it. You'll see colour straight away."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Watch it recover",
+            "text": "The grass underneath repairs over the following weeks. Re-treat new patches as they appear."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "eyebrow": "HOW IT WORKS",
+        "heading": "Three steps. No guesswork.",
+        "button_label": "Get RESCUE",
+        "button_url": "shopify://products/rescue-dog-wee-repair",
+        "image_alt": "Pouring RESCUE from the pouch into a measuring jug on the lawn"
+      }
+    },
+    "mlc_bundles": {
+      "type": "mlc-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "grow-rescue-bundle",
+            "badge": "BEST WITH RESCUE",
+            "highlight": true
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "grow-thrive-bundle",
+            "badge": "",
+            "highlight": false
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "healthy-soil-bundle",
+            "badge": "",
+            "highlight": false
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product": "complete-lawn-health-bundle",
+            "badge": "",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "settings": {
+        "eyebrow": "FIX IT FOR GOOD",
+        "heading": "Repair the patch, then feed the whole lawn",
+        "text": "RESCUE fixes the damage. Pair it with Grow so the rest of the lawn is thick enough to stand up to the next one.",
+        "link_label": "Shop the full range",
+        "link_url": "shopify://collections/our-full-lawn-care-range",
+        "show_rating": true,
+        "padding_top": 88,
+        "padding_bottom": 104
+      }
+    },
+    "mlc_dave": {
+      "type": "mlc-founder",
+      "settings": {
+        "image_alt": "Dave, founder of My Lawn Co, crouching on a lawn with his dog",
+        "eyebrow": "FROM THE GREENSKEEPER",
+        "heading": "G'day, I'm Dave.",
+        "text": "<p>I've spent 39 years looking after turf, from big sports clubs to backyard lawns. I started My Lawn Co. so everyday Aussies could get pro results without the guesswork.</p>",
+        "stat1": "39",
+        "stat1_label": "years on the tools",
+        "stat2": "130k+",
+        "stat2_label": "lawn lovers",
+        "button_label": "Book a phone consult with Dave",
+        "button_url": "shopify://pages/phone-consultations",
+        "link_label": "Read our story",
+        "link_url": "shopify://pages/about-us-1"
+      }
+    },
+    "mlc_quiz": {
+      "type": "mlc-band",
+      "settings": {
+        "heading": "Not sure what your lawn needs?",
+        "text": "Answer three quick questions and we'll send your fix, plus 10% off your first order.",
+        "button_label": "Start the lawn quiz",
+        "button_url": ""
+      }
+    },
+    "mlc_faq": {
+      "type": "mlc-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Is RESCUE safe for my dog?",
+            "answer": "<p>Yes. RESCUE is made to be safe for pets and lawns, so your dog can get back on the grass once it's applied.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How fast will I see results?",
+            "answer": "<p>You'll see colour straight away. The grass underneath recovers over the following weeks.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How much is shipping?",
+            "answer": "<p>Shipping is shown in your cart before checkout, and it's free on orders over $300.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my subscription?",
+            "answer": "<p>Yes. Change your timing, skip a delivery or cancel anytime from your account.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "heading": "Questions, answered",
+        "open_first": true
       }
     }
   },
   "order": [
     "lm_hero",
-    "bf_hero",
+    "mlc_hero",
+    "mlc_trust",
+    "mlc_best_sellers",
+    "mlc_problems",
+    "mlc_rescue",
+    "mlc_results",
+    "mlc_how",
+    "mlc_bundles",
+    "mlc_dave",
+    "mlc_quiz",
+    "featured_blog_6jPwqz",
+    "mlc_faq",
     "ss_hero_33_Q7Aj6r",
     "ss_hero_33_Wx4RQc",
     "ss_scrolling_announcement_bar_2_jLRekp",
@@ -896,7 +1313,6 @@
     "ss_image_with_text_5_HQFfmh",
     "ss_before_after_image_4_AfAePF",
     "ss_image_with_text_5_Kr8iGj",
-    "ss_image_with_text_5_iXBgKr",
-    "featured_blog_6jPwqz"
+    "ss_image_with_text_5_iXBgKr"
   ]
 }
