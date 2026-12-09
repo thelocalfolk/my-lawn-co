@@ -94,8 +94,6 @@
   };
 </script>
 {%- if settings.lm_enable -%}
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
   <script src="{{ 'lawnmas.js' | asset_url }}" defer="defer"></script>
   {{ 'lawnmas.css' | asset_url | stylesheet_tag }}
 {%- endif -%}
