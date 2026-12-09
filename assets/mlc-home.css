@@ -247,3 +247,15 @@ html.lm-on .mlc-hero { display: none; }
   .mlc-products__badge, .mlc-problems__tag, .mlc-results__label, .mlc .bf-stock--overlay { top: .7rem !important; left: .7rem !important; }
   .mlc .card__badge { padding: .7rem !important; }
 }
+
+/* product cards: one layer of side padding so buttons run the full card width; stars + count on one line */
+.mlc-products__item .card__content { padding-left: 1.6rem; padding-right: 1.6rem; }
+.mlc-products__item .quick-add { padding: 0 0 1.6rem !important; }
+.mlc-products__item .rating-wrapper, .mlc-products__item .jdgm-prev-badge { display: flex !important; align-items: center; flex-wrap: nowrap; gap: .4rem; }
+.mlc-products__item .rating-count, .mlc-products__item .jdgm-prev-badge__text { margin: 0 !important; white-space: nowrap; }
+@media (max-width: 749px) {
+  .mlc-products__item .card__content { padding-left: 1.2rem; padding-right: 1.2rem; }
+  .mlc-products__item .quick-add { padding: 0 0 1.2rem !important; }
+}
+.mlc-products__item .card-information > .rating { display: inline-block; vertical-align: middle; margin: 0; }
+.mlc-products__item .card-information > .rating-count { display: inline-block; vertical-align: middle; margin: 0 0 0 .4rem; }
