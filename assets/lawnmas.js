@@ -343,42 +343,56 @@
         o.connect(g); g.connect(gain); o.start(t); o.stop(t + Math.max(d, 0.25) * 1.7);
       });
     }
-    // Sleigh bells: short bursts of bright, filtered noise on every half beat (louder on the beat).
-    var noise = null;
-    function sleigh(t, v) {
-      if (!noise) {
-        noise = ctx.createBuffer(1, ctx.sampleRate * 0.4, ctx.sampleRate);
-        var d = noise.getChannelData(0);
-        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      }
-      for (var k = 0; k < 3; k++) {
-        var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), tt = t + k * 0.022;
-        s.buffer = noise; f.type = 'bandpass'; f.frequency.value = 7000 + Math.random() * 3000; f.Q.value = 2.5;
-        g.gain.setValueAtTime(0.0001, tt);
-        g.gain.exponentialRampToValueAtTime(v * (1 - k * 0.25), tt + 0.004);
-        g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.16);
-        s.connect(f); f.connect(g); g.connect(gain); s.start(tt, Math.random() * 0.2, 0.2);
+    // Real-sounding sleigh bells: a few pre-built "shake" samples, each a cluster of tiny metal bells
+    // (inharmonic partials, fast decay) plus a little rattle, played back in a galloping rhythm.
+    var shakes = null;
+    function buildShakes() {
+      shakes = [];
+      var sr = ctx.sampleRate;
+      for (var v = 0; v < 4; v++) {
+        var len = Math.floor(sr * 0.45), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+        for (var n = 0; n < 9; n++) {
+          var start = Math.floor(sr * Math.random() * 0.05), f0 = 2400 + Math.random() * 3200, amp = 0.5 + Math.random() * 0.5;
+          var parts = [[1, 1, 9 + Math.random() * 6], [1.52, 0.55, 14], [2.13, 0.35, 18], [2.74, 0.2, 24]];
+          var ph = Math.random() * 6.28;
+          for (var i = start; i < len; i++) {
+            var tt = (i - start) / sr, s = 0;
+            for (var k = 0; k < parts.length; k++) s += parts[k][1] * Math.exp(-parts[k][2] * tt) * Math.sin(6.2832 * f0 * parts[k][0] * tt + ph * k);
+            d[i] += s * amp * 0.12;
+          }
+          for (var r = 0; r < sr * 0.012; r++) d[start + r] += (Math.random() * 2 - 1) * 0.12 * (1 - r / (sr * 0.012));
+        }
+        shakes.push(buf);
       }
     }
-    // A little glockenspiel sparkle an octave up on the melody.
+    function sleigh(t, v) {
+      if (!shakes) buildShakes();
+      var s = ctx.createBufferSource(), g = ctx.createGain();
+      s.buffer = shakes[Math.floor(Math.random() * shakes.length)];
+      s.playbackRate.value = 0.94 + Math.random() * 0.12;
+      g.gain.value = v;
+      s.connect(g); g.connect(gain); s.start(t);
+    }
+    // Soft glockenspiel sparkle an octave up on the melody.
     function chime(f, t) {
       var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle'; o.frequency.value = f * 4;
+      o.type = 'sine'; o.frequency.value = f * 4;
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.12, t + 0.005);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
-      o.connect(g); g.connect(gain); o.start(t); o.stop(t + 0.55);
+      g.gain.exponentialRampToValueAtTime(0.06, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      o.connect(g); g.connect(gain); o.start(t); o.stop(t + 0.5);
     }
     function loop() {
       var t = ctx.currentTime + 0.05, total = 0;
       song.forEach(function (n) { if (n[0] !== 'R') { bell(N[n[0]], t + total, n[1] * BEAT); chime(N[n[0]], t + total); } total += n[1] * BEAT; });
-      for (var b = 0; b < total / BEAT * 2; b++) sleigh(t + b * BEAT / 2, b % 2 ? 0.35 : 0.8);
+      // Gallop: shake on the beat, a lighter one on the 'and', a tiny one just before the next beat.
+      for (var b = 0; b < total / BEAT; b++) { var bt = t + b * BEAT; sleigh(bt, 1.6); sleigh(bt + BEAT * 0.5, 0.8); sleigh(bt + BEAT * 0.75, 0.5); }
       timer = setTimeout(loop, total * 1000);
     }
     function start() {
       if (started || muted) return;
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      ctx = ctx || new AC(); gain = gain || ctx.createGain(); gain.gain.value = 0.07; gain.connect(ctx.destination);
+      ctx = ctx || new AC(); gain = gain || ctx.createGain(); gain.gain.value = 0.12; gain.connect(ctx.destination);
       if (ctx.state === 'suspended') ctx.resume();
       started = true; loop(); paint();
     }
