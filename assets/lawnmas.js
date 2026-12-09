@@ -120,12 +120,13 @@
       el.setAttribute('data-lm-ready', '1');
       var q = function (s) { return el.querySelector(s); };
       var photos = JSON.parse(el.getAttribute('data-lm-photos') || '[]');
-      q('[data-lm-daynum]').textContent = day.n;
-      q('[data-lm-doornum]').textContent = day.n;
-      q('[data-lm-title]').textContent = day.title.replace(/ (\S+)$/, '\u00a0$1');
-      q('[data-lm-text]').textContent = day.text;
-      q('[data-lm-tag]').textContent = day.tag || '';
-      q('[data-lm-date]').textContent = dayDate(day.n);
+      var set = function (s, t) { var e = q(s); if (e) e.textContent = t; };
+      set('[data-lm-daynum]', day.n);
+      set('[data-lm-doornum]', day.n);
+      set('[data-lm-title]', day.title.replace(/ (\S+)$/, '\u00a0$1'));
+      set('[data-lm-text]', day.text);
+      set('[data-lm-tag]', day.tag || '');
+      set('[data-lm-date]', dayDate(day.n));
       var x = xmasLine(clock());
       var xe = q('[data-lm-xmas]');
       if (xe) { xe.textContent = x; xe.hidden = !x; }
@@ -139,10 +140,11 @@
         cal.innerHTML = LM.days.map(function (d) {
           var state = d.n < day.n ? 'past' : d.n === day.n ? 'now' : 'next';
           var label = state === 'past' ? 'Opened' : state === 'now' ? 'Today' : (d.n === day.n + 1 ? 'Tomorrow' : dayDate(d.n));
+          var short = d.n === day.n + 1 ? 'Next' : label.replace(/^\w+ /, '');
           var bg = state === 'next' ? '' : ' style="background-image:url(' + esc(photos[d.n - 1] || '') + ')"';
           return '<li class="lm-cal__day lm-cal__day--' + state + '"' + (state === 'now' ? ' aria-current="date"' : '') + bg + '>' +
             '<span class="lm-cal__leaf"><span class="lm-cal__n">' + d.n + '</span></span>' +
-            '<span class="lm-cal__msg">' + esc(label) + '</span></li>';
+            '<span class="lm-cal__msg"><span class="lm-cal__long">' + esc(label) + '</span><span class="lm-cal__short">' + esc(short) + '</span></span></li>';
         }).join('');
       }
       el.hidden = false;
