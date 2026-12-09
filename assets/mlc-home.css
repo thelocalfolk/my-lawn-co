@@ -260,3 +260,5 @@ html.lm-on .mlc-hero { display: none; }
 }
 .mlc-products__item .card-information > .rating { display: inline-block; vertical-align: middle; margin: 0; }
 .mlc-products__item .card-information > .rating-count { display: inline-block; vertical-align: middle; margin: 0 0 0 .4rem; }
+.mlc-products__item .card__information .rating, .mlc-products__item .card-information .rating { display: inline-flex !important; vertical-align: middle; margin: 0 !important; }
+.mlc-products__item .card__information .rating-count, .mlc-products__item .card-information .rating-count { display: inline-block !important; vertical-align: middle; margin: 0 0 0 .4rem !important; }
