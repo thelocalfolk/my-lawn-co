@@ -322,7 +322,57 @@
     el.innerHTML = li;
     host.appendChild(el);
   }
-  function render() { bar(); hero(); strip(); prices(); cartLine(); lights(); }
+  // ---- Jingle Bells (public-domain tune, played with Web Audio: no audio file) ----
+  // Browsers block sound until someone interacts, so it starts on the first click/tap, quietly.
+  // A floating button mutes or unmutes; the choice is remembered.
+  function music() {
+    if (document.querySelector('.lm-music')) return;
+    var KEY = 'lm_music_muted', muted = localStorage.getItem(KEY) === '1', ctx = null, gain = null, timer = null, started = false;
+    var N = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, C5: 523.25 };
+    var song = ('E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,' +
+      'E4 1,D4 1,D4 1,E4 1,D4 2,G4 2,E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,' +
+      'F4 1,E4 1,E4 1,E4 .5,E4 .5,G4 1,G4 1,F4 1,D4 1,C4 4,R 4').split(',').map(function (s) { s = s.split(' '); return [s[0], +s[1]]; });
+    var BEAT = 0.3;
+    function bell(f, t, d) {
+      [1, 2, 3.01].forEach(function (h, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f * h;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime([0.5, 0.18, 0.08][i], t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(d, 0.25) * 1.6);
+        o.connect(g); g.connect(gain); o.start(t); o.stop(t + Math.max(d, 0.25) * 1.7);
+      });
+    }
+    function loop() {
+      var t = ctx.currentTime + 0.05, total = 0;
+      song.forEach(function (n) { if (n[0] !== 'R') bell(N[n[0]], t + total, n[1] * BEAT); total += n[1] * BEAT; });
+      timer = setTimeout(loop, total * 1000);
+    }
+    function start() {
+      if (started || muted) return;
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = ctx || new AC(); gain = gain || ctx.createGain(); gain.gain.value = 0.07; gain.connect(ctx.destination);
+      if (ctx.state === 'suspended') ctx.resume();
+      started = true; loop(); paint();
+    }
+    function stop() { started = false; clearTimeout(timer); if (ctx) ctx.suspend(); paint(); }
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'lm-music';
+    function paint() {
+      var on = started && !muted;
+      btn.innerHTML = '<span aria-hidden="true">' + (on ? '🔔' : '🔕') + '</span>' + (on ? 'Mute music' : 'Play music');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (started && !muted) { muted = true; localStorage.setItem(KEY, '1'); stop(); }
+      else { muted = false; localStorage.removeItem(KEY); if (ctx) { ctx.resume(); started = true; loop(); paint(); } else start(); }
+    });
+    paint(); document.body.appendChild(btn);
+    var first = function (e) { if (e && e.target && e.target.closest && e.target.closest('.lm-music')) return; start(); document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true); };
+    document.addEventListener('pointerdown', first, true); document.addEventListener('keydown', first, true);
+  }
+  function render() { bar(); hero(); strip(); prices(); cartLine(); lights(); music(); }
   var queued = false;
   function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; render(); }); }
   function start() {
