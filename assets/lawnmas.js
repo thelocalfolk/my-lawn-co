@@ -132,7 +132,7 @@
       if (xe) { xe.textContent = x; xe.hidden = !x; }
       var a = q('[data-lm-cta]'); a.textContent = day.cta; a.href = day.url;
       var img = q('[data-lm-photo]');
-      if (img && photos[day.n - 1]) { img.src = photos[day.n - 1]; img.style.objectPosition = day.pos || 'center'; img.alt = day.title; }
+      if (img && photos[(day.photo || day.n) - 1]) { img.src = photos[(day.photo || day.n) - 1]; img.style.objectPosition = day.pos || 'center'; img.alt = day.title; }
       if (day.n >= 10) el.classList.add('lm-hero--2digit');
       // calendar grid: today's door stands open on a photo, past days show the deal, later days stay closed
       var cal = q('[data-lm-cal]');
@@ -143,8 +143,12 @@
           var date = dayDate(d.n).split(' ')[1];
           var inner;
           if (state === 'now') {
-            inner = '<span class="lm-cal__box"><span class="lm-cal__win" style="background-image:url(' + esc(photos[d.n - 1] || '') + ');background-position:' + esc(d.pos || 'center') + '"></span>' +
-              '<span class="lm-cal__door"><b>' + date + '</b></span></span><span class="lm-cal__tag">' + esc(d.tag || 'Today') + '</span>';
+            // behind the door: a photo when it shows the product, otherwise the deal in words
+            var win = d.reveal
+              ? '<span class="lm-cal__win lm-cal__win--text"><b>' + esc(d.reveal.split('|')[0]) + '</b><small>' + esc(d.reveal.split('|')[1] || '') + '</small></span>'
+              : '<span class="lm-cal__win" style="background-image:url(' + esc(photos[(d.photo || d.n) - 1] || '') + ');background-position:' + esc(d.pos || 'center') + '"></span>';
+            inner = '<span class="lm-cal__box">' + win + '<span class="lm-cal__door"><b>' + date + '</b></span></span>' +
+              (d.reveal ? '' : '<span class="lm-cal__tag">' + esc(d.tag || 'Today') + '</span>');
           } else if (state === 'past') {
             inner = '<span class="lm-cal__date">' + date + '</span><span class="lm-cal__what"><s>' + esc(d.tag || '') + '</s></span>';
           } else {
