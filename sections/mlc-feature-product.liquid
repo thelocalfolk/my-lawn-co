@@ -22,8 +22,21 @@
       assign default_plan = sp
     endif
   endfor
-  assign alloc = variant.selling_plan_allocations | where: 'selling_plan.id', default_plan.id | first
-  assign start_sub = section.settings.start_on_subscribe
+  assign alloc = nil
+  for a in variant.selling_plan_allocations
+    if a.selling_plan.id == default_plan.id
+      assign alloc = a
+      break
+    endif
+  endfor
+  assign has_sub = false
+  if default_plan != blank and alloc != blank
+    assign has_sub = true
+  endif
+  assign start_sub = false
+  if section.settings.start_on_subscribe and has_sub
+    assign start_sub = true
+  endif
   assign form_id = 'mlc-fp-form-' | append: section.id
 -%}
 {%- if product != blank -%}
@@ -61,11 +74,11 @@
           <fieldset class="mlc-fp__options">
             <legend>Choose how you buy</legend>
             <label class="mlc-fp__opt">
-              <input type="radio" name="mlc_buy_{{ section.id }}" value="once" data-mlc-once{% unless start_sub and default_plan %} checked{% endunless %}>
+              <input type="radio" name="mlc_buy_{{ section.id }}" value="once" data-mlc-once{% unless start_sub %} checked{% endunless %}>
               <span class="mlc-fp__opt-main">One-time purchase</span>
               <span class="mlc-fp__opt-price">{% render 'price', product: product, use_variant: true %}</span>
             </label>
-            {%- if default_plan and alloc -%}
+            {%- if has_sub -%}
               {%- assign save = alloc.compare_at_price | minus: alloc.price | times: 100.0 | divided_by: alloc.compare_at_price | round -%}
               <label class="mlc-fp__opt">
                 <input type="radio" name="mlc_buy_{{ section.id }}" value="sub" data-mlc-sub{% if start_sub %} checked{% endif %}>
