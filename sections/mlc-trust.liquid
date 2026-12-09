@@ -1,13 +1,19 @@
-{%- comment -%} Everyday homepage: green trust bar of short promises under the hero. {%- endcomment -%}
+{%- comment -%} Everyday homepage: green trust bar of short promises under the hero. On phones it runs as one scrolling line. {%- endcomment -%}
 {{ 'mlc-home.css' | asset_url | stylesheet_tag }}
 <div class="mlc mlc-trust">
-  <ul>
-    {%- for block in section.blocks -%}
-      <li {{ block.shopify_attributes }}>{% render 'mlc-icon', name: block.settings.icon %}<span>{{ block.settings.text }}</span></li>
-    {%- endfor -%}
-  </ul>
+  <div class="mlc-trust__track">
+    <ul>
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>{% render 'mlc-icon', name: block.settings.icon %}<span>{{ block.settings.text }}</span></li>
+      {%- endfor -%}
+    </ul>
+    <ul class="mlc-trust__dup" aria-hidden="true">
+      {%- for block in section.blocks -%}
+        <li>{% render 'mlc-icon', name: block.settings.icon %}<span>{{ block.settings.text }}</span></li>
+      {%- endfor -%}
+    </ul>
+  </div>
 </div>
-
 {% schema %}
 {
   "name": "MLC trust bar",

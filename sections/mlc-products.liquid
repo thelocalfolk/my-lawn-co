@@ -26,7 +26,7 @@
     <ul class="mlc-products__grid" role="list">
       {%- for block in section.blocks -%}
         {%- assign p = block.settings.product -%}
-        <li class="mlc-products__item{% if block.settings.highlight %} mlc-products__item--hl{% endif %}" {{ block.shopify_attributes }}>
+        <li class="mlc-products__item{% if block.settings.highlight %} mlc-products__item--hl{% endif %}{% if block.settings.badge != blank %} mlc-products__item--badged{% endif %}" {{ block.shopify_attributes }}>
           {%- if block.settings.badge != blank -%}<span class="mlc-products__badge">{{ block.settings.badge }}</span>{%- endif -%}
           {%- if p != blank -%}
             {% render 'card-product',

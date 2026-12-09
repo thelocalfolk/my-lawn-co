@@ -9,6 +9,10 @@
   .quick-add__submit::before, .quick-add__submit::after,
   .product-form__submit::before, .product-form__submit::after { box-shadow: none !important; border-radius: 12px !important; }
   .quick-add__submit { min-height: 46px; font-size: 15px !important; }
+  @media (max-width: 749px) {
+    .quick-add__submit { min-height: 38px !important; padding: 8px 12px !important; font-size: 13px !important; border-radius: 10px !important; }
+    .quick-add__submit::before, .quick-add__submit::after { border-radius: 10px !important; }
+  }
   .quick-add__submit:hover:not([disabled]),
   .product-form__submit:hover:not([disabled]) { background: #0D301F !important; }
   .quick-add__submit:active:not([disabled]),
