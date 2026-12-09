@@ -42,7 +42,7 @@
 .lm-hero__copy p { margin: 0; }
 .lm-hero__script { color: #71C27A; font-size: clamp(14px, 1.2vw, 17px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1; }
 .lm-hero__day { padding: 7px 14px 6px; border-radius: 999px; background: #71C27A; color: #0D301F; font-size: 13px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
-.lm-hero__title { margin: 0; color: inherit; font-family: inherit; overflow-wrap: normal; word-break: normal; hyphens: none; font-size: clamp(36px, 4vw, 64px); line-height: .98; font-weight: 900; letter-spacing: -.04em; text-wrap: balance; }
+.lm-hero__title { margin: 0; color: inherit; font-family: inherit; overflow-wrap: normal; word-break: normal; hyphens: none; font-size: clamp(34px, 3.8vw, 60px); line-height: 1; font-weight: 900; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }
 .lm-hero__text { max-width: 480px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; font-weight: 500; }
 .lm-hero__timer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 2px; }
 .lm-hero__label { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
