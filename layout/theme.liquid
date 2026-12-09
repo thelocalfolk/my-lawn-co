@@ -299,13 +299,14 @@
   {%- render 'bf-buttons' -%}
   {%- render 'bf-cart-extras', part: 'script' -%}
   {%- render 'bf-sale-price' -%}
-  {%- render 'bf-rescue3', part: 'script' -%}
+  {%- render 'lm-config' -%}
   {%- render 'foxify-head' -%}</head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
+    {%- render 'lm-bar' -%}
 
     {%- if settings.cart_type == 'drawer' -%}
       {%- render 'cart-drawer' -%}
@@ -377,6 +378,5 @@
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
   {%- render 'bf-free-gifts' -%}
-  {%- render 'bf-vip-popup' -%}
   {%- render 'foxify-footer' -%}</body>
 </html>

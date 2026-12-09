@@ -1540,5 +1540,55 @@
         "label": "Only with this discount code (optional)"
       }
     ]
+  },
+  {
+    "name": "12 Days of Lawnmas",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "10–21 Dec 2026, one offer a day, switching at midnight. Turns on the top bar, homepage hero, product page strip, sale prices and cart line. Copy lives in snippets/lm-config.liquid. Preview any day by adding ?lm_day=3 to a URL (?lm_day=0 to stop)."
+      },
+      {
+        "type": "checkbox",
+        "id": "lm_enable",
+        "label": "Enable 12 Days of Lawnmas",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "lm_utc_offset",
+        "label": "Store time offset",
+        "default": "+11:00",
+        "info": "AEDT is +11:00."
+      },
+      {
+        "type": "header",
+        "content": "Free gift products"
+      },
+      {
+        "type": "paragraph",
+        "content": "Each must be priced $0 (with a compare-at price for the struck-through value). Gifts with a price are never added. Day 1 + 12: Lawn Program. Day 3 (spend $100) + 11 (any bundle): $20 voucher. Day 7 (spend $150): Thrive. Day 10 (spend $200): Rescue."
+      },
+      {
+        "type": "product",
+        "id": "lm_gift_program",
+        "label": "Lawn Program (free gift)"
+      },
+      {
+        "type": "product",
+        "id": "lm_gift_voucher",
+        "label": "$20 Gift Voucher (free gift)"
+      },
+      {
+        "type": "product",
+        "id": "lm_gift_thrive",
+        "label": "Thrive (free gift)"
+      },
+      {
+        "type": "product",
+        "id": "lm_gift_rescue",
+        "label": "Rescue (free gift)"
+      }
+    ]
   }
 ]

@@ -1,0 +1,45 @@
+{%- comment -%} Everyday homepage: "G'day, I'm Dave" founder band (leaf green). {%- endcomment -%}
+{{ 'mlc-home.css' | asset_url | stylesheet_tag }}
+<section class="mlc mlc-founder">
+  <div class="mlc__wrap">
+    <div class="mlc-founder__media">
+      {%- render 'mlc-img', image: section.settings.image, asset: 'mlc-home-dave.jpg', alt: section.settings.image_alt, sizes: '(min-width: 990px) 520px, 100vw' -%}
+    </div>
+    <div class="mlc-founder__copy">
+      {%- if section.settings.eyebrow != blank -%}<span class="mlc__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="mlc__h2">{{ section.settings.heading }}</h2>
+      <div class="mlc-founder__text">{{ section.settings.text }}</div>
+      <div class="mlc-founder__stats">
+        {%- if section.settings.stat1 != blank -%}<div><strong>{{ section.settings.stat1 }}</strong><span>{{ section.settings.stat1_label }}</span></div>{%- endif -%}
+        {%- if section.settings.stat2 != blank -%}<div><strong>{{ section.settings.stat2 }}</strong><span>{{ section.settings.stat2_label }}</span></div>{%- endif -%}
+      </div>
+      <div class="mlc-founder__ctas">
+        {%- if section.settings.button_label != blank -%}<a class="mlc__btn mlc__btn--dark" href="{{ section.settings.button_url | default: '/pages/phone-consultations' }}">{{ section.settings.button_label }}</a>{%- endif -%}
+        {%- if section.settings.link_label != blank -%}<a class="mlc__link" href="{{ section.settings.link_url | default: '/pages/about-us-1' }}">{{ section.settings.link_label }} →</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MLC meet Dave",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Leave empty for Dave with his dog." },
+    { "type": "text", "id": "image_alt", "label": "Photo description", "default": "Dave, founder of My Lawn Co, crouching on a lawn with his dog" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "FROM THE GREENSKEEPER" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "G'day, I'm Dave." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>I've spent 39 years looking after turf, from big sports clubs to backyard lawns. I started My Lawn Co. so everyday Aussies could get pro results without the guesswork.</p>" },
+    { "type": "text", "id": "stat1", "label": "Stat 1", "default": "39" },
+    { "type": "text", "id": "stat1_label", "label": "Stat 1 label", "default": "years on the tools" },
+    { "type": "text", "id": "stat2", "label": "Stat 2", "default": "130k+" },
+    { "type": "text", "id": "stat2_label", "label": "Stat 2 label", "default": "lawn lovers" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Book a phone consult with Dave" },
+    { "type": "url", "id": "button_url", "label": "Button link" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read our story" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "presets": [{ "name": "MLC meet Dave" }]
+}
+{% endschema %}

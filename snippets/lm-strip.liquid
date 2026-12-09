@@ -1,0 +1,24 @@
+{%- comment -%}
+  12 Days of Lawnmas strip on product pages (under Add to cart). Filled by assets/lawnmas.js.
+  Rendered from the top of snippets/bf-sale-strip.liquid, which every product template already includes.
+{%- endcomment -%}
+{%- if settings.lm_enable -%}
+  {%- assign lm_rescue = all_products['rescue-dog-wee-repair'] -%}
+  <div class="lm-strip" data-lm-strip hidden>
+    <p class="lm-strip__eyebrow" data-lm-eyebrow></p>
+    <p class="lm-strip__title" data-lm-title></p>
+    <p class="lm-strip__text" data-lm-text></p>
+    <div class="lm-strip__timer">
+      <span class="lm-strip__label">Today's deal ends in</span>
+      <span class="lm-units" data-lm-units aria-live="off">
+        <span><b data-lm-h>00</b><i>hrs</i></span>
+        <span><b data-lm-m>00</b><i>mins</i></span>
+        <span><b data-lm-s>00</b><i>secs</i></span>
+      </span>
+    </div>
+    {%- if lm_rescue != blank -%}
+      <button type="button" class="lm-strip__btn" data-lm-add3 data-bf-cup-add="{{ lm_rescue.selected_or_first_available_variant.id }}" data-bf-qty="3" hidden>Add 3 to cart · 1 free</button>
+    {%- endif -%}
+    <a class="lm-strip__link" data-lm-link hidden></a>
+  </div>
+{%- endif -%}

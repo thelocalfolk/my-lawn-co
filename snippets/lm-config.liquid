@@ -1,0 +1,101 @@
+{%- comment -%}
+  12 Days of Lawnmas (Thu 10 Dec to Mon 21 Dec 2026, Melbourne/Sydney time).
+  One offer per day, switching at midnight. This snippet holds the schedule and loads assets/lawnmas.js,
+  which drives everything else: the top bar (snippets/lm-bar.liquid), the homepage hero + 12-day calendar
+  (sections/lm-hero.liquid), the product page strip (snippets/lm-strip.liquid), sale prices on product
+  cards / product pages, the cart drawer line (snippets/lm-cart.liquid) and the free gifts in the cart.
+
+  Rendered once in <head> of layout/theme.liquid.
+
+  PREVIEW: add ?lm_day=1 ... ?lm_day=12 to any URL (sticks for the browser tab; ?lm_day=0 clears it).
+  Use ?lm_day=13 to see the site after the campaign. Free gifts only follow the preview day on an
+  UNPUBLISHED theme, so the trick can't be used on the live site to claim another day's gift.
+
+  The discounts themselves are NOT done here. % off, free shipping and buy 2 get 1 are Shopify automatic
+  discounts (created in admin with start/end times). This theme only shows them, and adds the $0 gift
+  products (Theme settings > "12 Days of Lawnmas").
+
+  Edit copy in the DAYS list below. Times are store time (settings.lm_utc_offset, AEDT +11:00).
+{%- endcomment -%}
+{%- liquid
+  assign lm_offset = settings.lm_utc_offset | default: '+11:00'
+  assign lm_gift_json = ''
+  assign lm_keys = 'program,voucher,thrive,rescue' | split: ','
+  for k in lm_keys
+    assign key = 'lm_gift_' | append: k
+    assign gp = settings[key]
+    if gp != blank and gp.selected_or_first_available_variant != blank
+      capture one
+        echo '"' | append: k | append: '":{"variant":'
+        echo gp.selected_or_first_available_variant.id
+        echo ',"pid":'
+        echo gp.id
+        echo ',"price":'
+        echo gp.selected_or_first_available_variant.price
+        echo ',"title":'
+        echo gp.title | json
+        echo '}'
+      endcapture
+      if lm_gift_json != ''
+        assign lm_gift_json = lm_gift_json | append: ','
+      endif
+      assign lm_gift_json = lm_gift_json | append: one
+    endif
+  endfor
+-%}
+<script>
+  window.LAWNMAS = {
+    enabled: {{ settings.lm_enable | default: false | json }},
+    tz: {{ lm_offset | json }},
+    start: '2026-12-10',
+    designMode: {{ request.design_mode | json }},
+    gifts: { {{ lm_gift_json }} },
+    bundles: ['complete-lawn-health-bundle', 'healthy-leaf-bundle', 'healthy-soil-bundle', 'grow-thrive-bundle', 'grow-rescue-bundle'],
+    rescue: 'rescue-dog-wee-repair',
+    xmasCutoff: '2026-12-14',
+    money: {{ shop.money_format | json }},
+    // look: bg / fg / badge colours match the day's creative
+    days: [
+      { n: 1, tag: 'Worth $40', pos: 'center 45%', look: 'cream', title: 'Get our Lawn Program for FREE.', text: 'The Ultimate Lawn Program (worth $40), free with every order today.',
+        bar: 'Free Lawn Program (worth $40) with every order', cta: 'Shop now', url: '/collections/all',
+        gift: { key: 'program' } },
+      { n: 2, reveal: '15% off|Rescue', tag: '15% off', pos: 'center 30%', look: 'dark', title: '15% off Rescue.', text: 'Rescue Dog Wee Repair, the hero of the range, 15% off today.',
+        bar: '15% off Rescue Dog Wee Repair', cta: 'Shop Rescue', url: '/products/rescue-dog-wee-repair',
+        sale: { pct: 15, only: 'rescue' } },
+      { n: 3, reveal: '$20 voucher|spend $100', tag: '$20 back', pos: 'center 40%', look: 'leaf', title: 'Spend $100, get $20.', text: 'Spend over $100 and get a $20 voucher for your next order.',
+        bar: 'Spend $100, get a $20 voucher for next time', cta: 'Shop now', url: '/collections/all',
+        gift: { key: 'voucher', min: 10000 } },
+      { n: 4, reveal: '15% off|all bundles', tag: '15% off', pos: 'center 55%', look: 'sky', title: '15% off all bundles.', text: 'Every bundle in the range. The easiest gift of the year.',
+        bar: '15% off every bundle', cta: 'Shop bundles', url: '/collections/our-full-lawn-care-range',
+        sale: { pct: 15, only: 'bundles' } },
+      { n: 5, reveal: 'Free|shipping', tag: 'Free shipping', pos: 'center 50%', look: 'cream', title: 'Free shipping.', text: 'On every order, today only.',
+        bar: 'Free shipping on every order', cta: 'Shop now', url: '/collections/all',
+        freeShipping: true },
+      { n: 6, reveal: '15% off|code MYSTERYCODE', tag: '15% off', pos: 'center 45%', look: 'dark', title: 'Mystery code: 15% off everything.', text: 'Use code MYSTERYCODE at checkout for 15% off everything, today only.',
+        bar: '15% off everything with code MYSTERYCODE', cta: 'Shop 15% off', url: '/discount/MYSTERYCODE?redirect=/collections/all',
+        priceTag: { text: '15% OFF WITH CODE MYSTERYCODE', only: 'all' }, mystery: true },
+      { n: 7, tag: 'Free Thrive', pos: 'center 40%', look: 'leaf', title: 'Spend $150, get a free Thrive.', text: 'Orders over $150 get a free Thrive Liquid Fertiliser.',
+        bar: 'Spend $150, get a free Thrive', cta: 'Shop now', url: '/collections/all',
+        gift: { key: 'thrive', min: 15000, paid: true } },
+      { n: 8, tag: '3 for 2', pos: 'center 45%', look: 'sky', title: 'Buy 2 Rescues, get 1 free.', text: 'Three Rescue Dog Wee Repair for the price of two.',
+        bar: 'Buy 2 Rescues, get 1 free', cta: 'Shop Rescue', url: '/products/rescue-dog-wee-repair',
+        priceTag: { text: 'BUY 2, GET 1 FREE', only: 'rescue' }, rescueThree: true },
+      { n: 9, photo: 4, tag: '20% off', pos: 'center 55%', look: 'cream', title: '20% off the Complete bundle.', text: 'Grow, Thrive, Vital, Revive & Enrich. Every lawn essential.',
+        bar: '20% off the Complete Lawn Health Bundle', cta: 'Shop the bundle', url: '/products/complete-lawn-health-bundle',
+        sale: { pct: 20, only: ['complete-lawn-health-bundle'] } },
+      { n: 10, tag: 'Free Rescue', pos: 'center 45%', look: 'dark', title: 'Spend $200, get a free Rescue.', text: 'We’ll add a Rescue Dog Wee Repair to orders over $200.',
+        bar: 'Spend $200, get a free Rescue', cta: 'Shop now', url: '/collections/all',
+        gift: { key: 'rescue', min: 20000, paid: true } },
+      { n: 11, reveal: '$20 voucher|with any bundle', tag: '$20 back', pos: 'center 55%', look: 'leaf', title: 'Buy a bundle, get $20.', text: 'Every bundle comes with a $20 voucher for your next order.',
+        bar: 'Buy any bundle, get a $20 voucher', cta: 'Shop bundles', url: '/collections/our-full-lawn-care-range',
+        gift: { key: 'voucher', needs: 'bundle' } },
+      { n: 12, reveal: '20% off|sitewide', tag: '20% off', pos: 'center 55%', look: 'red', title: '20% off sitewide.', text: 'The final day. Everything 20% off, plus a free Lawn Program.',
+        bar: 'Final day: 20% off sitewide + free Lawn Program', cta: 'Shop 20% off', url: '/collections/all',
+        sale: { pct: 20, only: 'all' }, gift: { key: 'program' } }
+    ]
+  };
+</script>
+{%- if settings.lm_enable -%}
+  <script src="{{ 'lawnmas.js' | asset_url }}" defer="defer"></script>
+  {{ 'lawnmas.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
