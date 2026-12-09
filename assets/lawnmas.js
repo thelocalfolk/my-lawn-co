@@ -140,7 +140,7 @@
         var gift = '<svg class="lm-cal__gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg>';
         cal.innerHTML = LM.days.map(function (d) {
           var state = d.n < day.n ? 'past' : d.n === day.n ? 'now' : 'next';
-          var date = dayDate(d.n).split(' ')[1];
+          var date = '<small>Day</small>' + d.n; // the calendar counts Day 1 to Day 12
           var inner;
           if (state === 'now') {
             // behind the door: a photo when it shows the product, otherwise the deal in words
@@ -292,7 +292,20 @@
     }
   }
 
-  function render() { bar(); hero(); strip(); prices(); cartLine(); }
+  // ---- Christmas lights hanging under the header (every page) --------------
+  function lights() {
+    var host = document.querySelector('.header-wrapper');
+    if (!host || host.querySelector('.lm-lights')) return;
+    var cols = ['warm', 'leaf', 'warm', 'sky', 'warm', 'gold'];
+    var li = '';
+    for (var i = 0; i < 48; i++) li += '<i class="lm-bulb lm-bulb--' + cols[i % cols.length] + '"></i>';
+    var el = document.createElement('div');
+    el.className = 'lm-lights';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = li;
+    host.appendChild(el);
+  }
+  function render() { bar(); hero(); strip(); prices(); cartLine(); lights(); }
   var queued = false;
   function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; render(); }); }
   function start() {

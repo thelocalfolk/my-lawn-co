@@ -11,7 +11,8 @@
         "overlay": 50,
         "secondary_label": "Shop RESCUE",
         "secondary_url": "shopify://products/rescue-dog-wee-repair"
-      }
+      },
+      "disabled": true
     },
     "ss_hero_33_Q7Aj6r": {
       "type": "ss-hero-33",
