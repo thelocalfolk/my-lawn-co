@@ -1,0 +1,135 @@
+{%- comment -%}
+  Everyday homepage: RESCUE buy box. One-time or Subscribe & save (the product's own subscription plans, so it
+  uses the same Appstle plans as the product page), adds to the cart drawer without leaving the homepage.
+  The one-time price uses the theme's normal price snippet, so sale / Lawnmas price tags still show.
+{%- endcomment -%}
+{{ 'mlc-home.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign product = section.settings.product
+  if product == blank
+    assign product = all_products['rescue-dog-wee-repair']
+  endif
+  assign variant = product.selected_or_first_available_variant
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count
+  assign plans_group = product.selling_plan_groups.first
+  assign want = section.settings.default_plan | default: '8 Weeks'
+  assign default_plan = plans_group.selling_plans.first
+  for sp in plans_group.selling_plans
+    if sp.name contains want
+      assign default_plan = sp
+    endif
+  endfor
+  assign alloc = variant.selling_plan_allocations | where: 'selling_plan.id', default_plan.id | first
+  assign start_sub = section.settings.start_on_subscribe
+  assign form_id = 'mlc-fp-form-' | append: section.id
+-%}
+{%- if product != blank -%}
+<section class="mlc mlc-fp mlc__pad" id="mlc-fp-{{ section.id }}">
+  <div class="mlc__wrap">
+    <div class="mlc-fp__media">
+      {%- assign img = section.settings.image | default: product.featured_media.preview_image -%}
+      {%- if img != blank -%}
+        {{ img | image_url: width: 1000 | image_tag: widths: '440, 660, 880, 1000', sizes: '(min-width: 990px) 440px, 90vw', loading: 'lazy', alt: product.title }}
+      {%- endif -%}
+    </div>
+    <div class="mlc-fp__info">
+      {%- if section.settings.eyebrow != blank -%}<span class="mlc__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="mlc__h2">{{ section.settings.heading | default: product.title }}</h2>
+      {%- if rating != blank -%}
+        <div class="mlc-fp__rating">
+          {%- render 'mlc-icon', name: 'stars' -%}
+          <a href="{{ product.url }}#judgeme_product_reviews">{{ rating.rating | round: 1 }} · {{ rating_count }} reviews</a>
+        </div>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="mlc-fp__points">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>{% render 'mlc-icon', name: 'tick' %}<span><strong>{{ block.settings.bold }}</strong> {{ block.settings.text }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <product-form class="product-form" data-section-id="{{ section.id }}" data-hide-errors="false">
+        <div class="product-form__error-message-wrapper" role="alert" hidden>
+          <span class="product-form__error-message"></span>
+        </div>
+        {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" value="{{ variant.id }}" disabled>
+          <fieldset class="mlc-fp__options">
+            <legend>Choose how you buy</legend>
+            <label class="mlc-fp__opt">
+              <input type="radio" name="mlc_buy_{{ section.id }}" value="once" data-mlc-once{% unless start_sub and default_plan %} checked{% endunless %}>
+              <span class="mlc-fp__opt-main">One-time purchase</span>
+              <span class="mlc-fp__opt-price">{% render 'price', product: product, use_variant: true %}</span>
+            </label>
+            {%- if default_plan and alloc -%}
+              {%- assign save = alloc.compare_at_price | minus: alloc.price | times: 100.0 | divided_by: alloc.compare_at_price | round -%}
+              <label class="mlc-fp__opt">
+                <input type="radio" name="mlc_buy_{{ section.id }}" value="sub" data-mlc-sub{% if start_sub %} checked{% endif %}>
+                <span class="mlc-fp__opt-main">
+                  <span>Subscribe &amp; save {{ save }}%</span>
+                  <small>{{ section.settings.sub_note }}</small>
+                  {%- if plans_group.selling_plans.size > 1 -%}
+                    <select name="selling_plan" aria-label="Delivery frequency" data-mlc-plan{% unless start_sub %} disabled{% endunless %}>
+                      {%- for sp in plans_group.selling_plans -%}
+                        <option value="{{ sp.id }}"{% if sp.id == default_plan.id %} selected{% endif %}>{{ sp.name | split: '|' | first | strip }}</option>
+                      {%- endfor -%}
+                    </select>
+                  {%- else -%}
+                    <input type="hidden" name="selling_plan" value="{{ default_plan.id }}" data-mlc-plan{% unless start_sub %} disabled{% endunless %}>
+                  {%- endif -%}
+                </span>
+                <span class="mlc-fp__opt-price">{{ alloc.price | money }}<s>{{ alloc.compare_at_price | money }}</s></span>
+              </label>
+            {%- endif -%}
+          </fieldset>
+          <button type="submit" name="add" class="product-form__submit button button--full-width"{% unless variant.available %} disabled{% endunless %} style="margin-top:2rem">
+            <span>{% if variant.available %}Add to cart{% else %}Sold out{% endif %}</span>
+            {%- render 'loading-spinner' -%}
+          </button>
+        {%- endform -%}
+      </product-form>
+      {%- if section.settings.note != blank -%}<p class="mlc-fp__note">{{ section.settings.note }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.getElementById('mlc-fp-{{ section.id }}');
+    if (!root) return;
+    var plan = root.querySelector('[data-mlc-plan]');
+    root.addEventListener('change', function (e) {
+      if (!plan || !e.target.matches('input[type=radio]')) return;
+      plan.disabled = !e.target.hasAttribute('data-mlc-sub');
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MLC featured product",
+  "tag": "div",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Defaults to RESCUE." },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Leave empty for the product photo." },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "OUR HERO PRODUCT" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty for the product name." },
+    { "type": "checkbox", "id": "start_on_subscribe", "label": "Start with Subscribe & save selected", "default": true },
+    { "type": "text", "id": "default_plan", "label": "Pre-selected delivery (text in the plan name)", "default": "8 Weeks" },
+    { "type": "text", "id": "sub_note", "label": "Subscribe note", "default": "Skip or cancel anytime." },
+    { "type": "text", "id": "note", "label": "Note under the button", "default": "Most customers reorder around 8 weeks, which is why we suggest the 8-week plan." }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Selling point", "settings": [
+      { "type": "text", "id": "bold", "label": "Bold start" },
+      { "type": "text", "id": "text", "label": "Rest of the line" }
+    ] }
+  ],
+  "presets": [{ "name": "MLC featured product", "blocks": [{ "type": "point" }, { "type": "point" }, { "type": "point" }] }]
+}
+{% endschema %}
