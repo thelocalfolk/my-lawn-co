@@ -19,7 +19,7 @@
 
 /* ---- top bar ---- */
 .lm-bar[hidden] { display: none; }
-.lm-bar { background: var(--lm-red); color: #fff; font-family: Inter, var(--font-body-family), sans-serif; }
+.lm-bar { background: #0D301F; color: #fff; font-family: Inter, var(--font-body-family), sans-serif; }
 .lm-look-red .lm-bar { background: var(--lm-ink); }
 .lm-bar__in { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 14px; padding: 9px 16px; color: #fff; text-decoration: none; font-size: 14px; line-height: 1.3; text-align: center; }
 .lm-bar__day { padding: 3px 9px; border-radius: 999px; background: #fff; color: var(--lm-red); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
@@ -28,6 +28,12 @@
 .lm-bar__timer { font-weight: 600; opacity: .92; white-space: nowrap; }
 .lm-bar__timer b { font-variant-numeric: tabular-nums; font-weight: 800; }
 .lm-bar__cta { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+/* one bar: slides share one spot and fade between each other; the old blue bar is hidden while Lawnmas runs */
+.lm-bar__track { display: grid; }
+.lm-bar__slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+.lm-bar__slide.is-on { opacity: 1; visibility: visible; }
+.lm-bar__text--caps { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+.lm-one-bar .utility-bar { display: none; }
 @media (max-width: 749px) {
   .lm-bar__in { font-size: 13px; padding: 8px 12px; gap: 3px 10px; }
   .lm-bar__cta { display: none; }

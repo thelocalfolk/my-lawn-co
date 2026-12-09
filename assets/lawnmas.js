@@ -96,20 +96,30 @@
     var el = document.querySelector('[data-lm-bar]');
     if (!el || el.getAttribute('data-lm-ready')) return;
     el.setAttribute('data-lm-ready', '1');
-    el.innerHTML =
-      '<a class="lm-bar__in" href="' + esc(day.url) + '">' +
+    // one bar: today's Lawnmas deal, rotating with the store's usual announcements (still edited in Shopify)
+    var slides = ['<a class="lm-bar__in lm-bar__slide is-on" href="' + esc(day.url) + '">' +
       '<span class="lm-bar__day">Day ' + day.n + ' of 12</span>' +
       '<span class="lm-bar__text">' + esc(day.bar) + '</span>' +
       '<span class="lm-bar__timer">Ends in <b data-lm-t></b></span>' +
-      '<span class="lm-bar__cta">' + esc(day.cta) + ' →</span></a>';
-    el.hidden = false;
-    // day 5: the standing "free shipping over $300" announcement would contradict today's offer
-    if (day.freeShipping) {
-      var slides = document.querySelectorAll('.announcement-bar__message, .announcement-bar p, .announcement-bar a');
-      for (var i = 0; i < slides.length; i++) {
-        if (/free shipping on orders over/i.test(slides[i].textContent) && !slides[i].children.length) slides[i].textContent = 'Free shipping on every order today';
-      }
+      '<span class="lm-bar__cta">' + esc(day.cta) + ' →</span></a>'];
+    var seen = {};
+    var msgs = document.querySelectorAll('.utility-bar .announcement-bar__message');
+    for (var i = 0; i < msgs.length; i++) {
+      var t = msgs[i].textContent.replace(/\s+/g, ' ').trim();
+      if (!t || seen[t.toLowerCase()]) continue;
+      seen[t.toLowerCase()] = 1;
+      // day 5: "free shipping over $300" would contradict today's offer
+      if (day.freeShipping && /free shipping on orders over/i.test(t)) continue;
+      var link = msgs[i].closest('a');
+      slides.push('<a class="lm-bar__in lm-bar__slide" href="' + esc(link ? link.getAttribute('href') : day.url) + '"><span class="lm-bar__text lm-bar__text--caps">' + esc(t) + '</span></a>');
     }
+    el.innerHTML = '<div class="lm-bar__track">' + slides.join('') + '</div>';
+    el.hidden = false;
+    document.documentElement.classList.add('lm-one-bar');
+    var all = el.querySelectorAll('.lm-bar__slide'), k = 0;
+    if (all.length > 1) setInterval(function () {
+      all[k].classList.remove('is-on'); k = (k + 1) % all.length; all[k].classList.add('is-on');
+    }, k === 0 ? 6000 : 4000);
   }
 
   // ---- homepage hero + calendar ----------------------------------------------
