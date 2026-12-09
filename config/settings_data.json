@@ -134,6 +134,8 @@
     "lm_enable": true,
     "lm_gift_program": "yearly-lawn-care-program",
     "lm_gift_voucher": "20-gift-voucher",
+    "lm_gift_thrive": "thrive-free-gift",
+    "lm_gift_rescue": "rescue-free-gift",
     "bf_gift_2_product": "yearly-lawn-care-program","bf_gift_1_code":"VIP30","bf_gift_2_dates":"2026-11-20 00:00 to 2026-11-20 23:59 | VIP30\n2026-11-28 00:00 to 2026-11-30 23:59",
     "sections": {
       "main-password-header": {
