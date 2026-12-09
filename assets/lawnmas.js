@@ -162,12 +162,19 @@
           } else if (state === 'past') {
             inner = '<span class="lm-cal__date">' + date + '</span><span class="lm-cal__what"><s>' + esc(d.tag || '') + '</s></span>';
           } else {
-            inner = '<span class="lm-cal__date">' + date + '</span>' + gift;
+            // later days: a closed door people can open, but the deal stays a blurred secret until its day
+            inner = '<button type="button" class="lm-cal__box lm-cal__peek" aria-label="Day ' + d.n + ' opens ' + esc(dayDate(d.n)) + '">' +
+              '<span class="lm-cal__win lm-cal__win--soon"><b aria-hidden="true">?</b><small>Opens ' + esc(dayDate(d.n).slice(4)) + '</small></span>' +
+              '<span class="lm-cal__door lm-cal__door--shut"><b>' + date + '</b>' + gift + '</span></button>';
           }
           return '<li class="lm-cal__day lm-cal__day--' + state + (d.n % 4 === 1 ? ' lm-cal__day--edge' : '') + '"' + (state === 'now' ? ' aria-current="date"' : '') +
             ' aria-label="' + esc(dayDate(d.n) + (state === 'past' ? ', opened' : state === 'now' ? ', today: ' + (d.tag || '') : '')) + '">' + inner + '</li>';
         }).join('');
       }
+      if (cal) cal.addEventListener('click', function (ev) {
+        var b = ev.target.closest('.lm-cal__peek');
+        if (b) b.closest('.lm-cal__day').classList.toggle('lm-peek');
+      });
       el.hidden = false;
       // swing today's door open once the hero is on screen
       requestAnimationFrame(function () { setTimeout(function () { el.classList.add('lm-open'); }, 350); });
