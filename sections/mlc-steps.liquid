@@ -20,7 +20,7 @@
       {%- endif -%}
     </div>
     <div class="mlc-steps__media">
-      {%- render 'mlc-img', image: section.settings.image, asset: 'mlc-home-how.jpg', alt: section.settings.image_alt, sizes: '(min-width: 990px) 560px, 100vw' -%}
+      {%- render 'mlc-img', image: section.settings.image, asset: section.settings.asset, alt: section.settings.image_alt, sizes: '(min-width: 990px) 560px, 100vw' -%}
     </div>
   </div>
 </section>
@@ -35,7 +35,8 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Three steps. No guesswork." },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Get RESCUE" },
     { "type": "url", "id": "button_url", "label": "Button link" },
-    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Leave empty for the RESCUE pour photo." },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "asset", "label": "Fallback photo (theme file)", "default": "mlc-home-range.jpg", "info": "Used when no photo is picked." },
     { "type": "text", "id": "image_alt", "label": "Photo description", "default": "Pouring RESCUE from the pouch into a measuring jug on the lawn" }
   ],
   "blocks": [

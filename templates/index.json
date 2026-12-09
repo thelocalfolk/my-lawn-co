@@ -885,13 +885,13 @@
       "type": "mlc-hero",
       "settings": {
         "overlay": 45,
-        "proof": "4.8/5 on RESCUE · Join 130,000+ Aussie lawn lovers",
-        "heading": "Dog wee patches gone. Green lawn back.",
-        "text": "RESCUE greens up yellow urine burn from the first spray, then helps the grass underneath recover. Made by a greenskeeper with 39 years on the tools.",
-        "button_label": "Shop RESCUE",
-        "button_url": "shopify://products/rescue-dog-wee-repair",
-        "button2_label": "",
-        "button2_url": "",
+        "proof": "Join 130,000+ Aussie lawn lovers",
+        "heading": "Pro lawn care, made simple.",
+        "text": "Feed the lawn, fix the soil, repair dog wee patches. Professional-grade products from a greenskeeper with 39 years on the tools, made for Aussie backyards.",
+        "button_label": "Shop the range",
+        "button_url": "shopify://collections/our-full-lawn-care-range",
+        "button2_label": "Shop RESCUE",
+        "button2_url": "shopify://products/rescue-dog-wee-repair",
         "tick1": "Safe for pets",
         "tick2": "100% Australian",
         "tick3": "Works on all lawn types"
@@ -1137,22 +1137,22 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "title": "Mix",
-            "text": "Add RESCUE to your sprayer at the rate on the pack."
+            "title": "Find what your lawn needs",
+            "text": "Pick your problem above, or book a phone consult with Dave if you are not sure."
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "title": "Spray the patch",
-            "text": "Cover the yellow patch and a little around it. You'll see colour straight away."
+            "title": "Feed and fix",
+            "text": "Grow and Thrive feed the whole lawn, Vital, Revive and Enrich fix the soil underneath, and RESCUE repairs dog wee patches."
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "title": "Watch it recover",
-            "text": "The grass underneath repairs over the following weeks. Re-treat new patches as they appear."
+            "title": "Stay on track",
+            "text": "Follow the Ultimate Lawn Program through the year, or subscribe so you never run out."
           }
         }
       },
@@ -1163,10 +1163,11 @@
       ],
       "settings": {
         "eyebrow": "HOW IT WORKS",
-        "heading": "Three steps. No guesswork.",
-        "button_label": "Get RESCUE",
-        "button_url": "shopify://products/rescue-dog-wee-repair",
-        "image_alt": "Pouring RESCUE from the pouch into a measuring jug on the lawn"
+        "heading": "Three steps to a better lawn.",
+        "button_label": "Shop the full range",
+        "button_url": "shopify://collections/our-full-lawn-care-range",
+        "image_alt": "The My Lawn Co range: Grow, Thrive, Vital, Revive, Enrich and RESCUE",
+        "asset": "mlc-home-range.jpg"
       }
     },
     "mlc_bundles": {
@@ -1255,8 +1256,8 @@
         "question_1": {
           "type": "question",
           "settings": {
-            "question": "Is RESCUE safe for my dog?",
-            "answer": "<p>Yes. RESCUE is made to be safe for pets and lawns, so your dog can get back on the grass once it's applied.</p>"
+            "question": "Are your products safe for pets?",
+            "answer": "<p>Yes. The whole range is made to be safe for pets and lawns, so your dog can get back on the grass once it's applied. Check the label on each product for the details.</p>"
           }
         },
         "question_2": {
