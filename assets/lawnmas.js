@@ -272,10 +272,13 @@
         var item = g.key === 'voucher' ? 'a $20 voucher for next time' : g.key === 'thrive' ? 'a free Thrive' : g.key === 'rescue' ? 'a free Rescue' : 'a free gift';
         if (paid >= g.min) { msg = 'You’ve unlocked ' + item + '!'; done = true; }
         else msg = 'You’re <strong>' + money(g.min - paid) + '</strong> away from ' + item;
+        if (day.sale) msg = day.sale.pct + '% off everything today. ' + msg;
         pct = Math.min(100, Math.round(paid * 100 / g.min));
       } else if (g && g.needs === 'bundle') {
         msg = hasBundle ? 'Your bundle comes with a $20 voucher for next time!' : 'Add any bundle and get a $20 voucher for next time';
         done = hasBundle;
+      } else if (g && g.key === 'voucher') {
+        msg = 'Your $20 voucher for next time is in your cart'; done = true;
       } else if (g) {
         msg = 'Your free Lawn Program (worth $40) is in your cart'; done = true;
         if (day.sale) msg = day.sale.pct + '% off everything today, plus your free Lawn Program';

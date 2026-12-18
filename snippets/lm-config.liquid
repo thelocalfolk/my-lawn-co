@@ -83,15 +83,15 @@
       { n: 9, photo: 4, tag: '20% off', pos: 'center 55%', look: 'cream', title: '20% off the Complete bundle.', text: 'Grow, Thrive, Vital, Revive & Enrich. Every lawn essential.',
         bar: '20% off the Complete Lawn Health Bundle', cta: 'Shop the bundle', url: '/products/complete-lawn-health-bundle',
         sale: { pct: 20, only: ['complete-lawn-health-bundle'] } },
-      { n: 10, tag: 'Free Rescue', pos: 'center 45%', look: 'dark', title: 'Spend $200, get a free Rescue.', text: 'We’ll add a Rescue Dog Wee Repair to orders over $200.',
-        bar: 'Spend $200, get a free Rescue', cta: 'Shop now', url: '/collections/all',
-        gift: { key: 'rescue', min: 20000, paid: true } },
-      { n: 11, reveal: '$20 voucher|with any bundle', tag: '$20 back', pos: 'center 55%', look: 'leaf', title: 'Buy a bundle, get $20.', text: 'Every bundle comes with a $20 voucher for your next order.',
-        bar: 'Buy any bundle, get a $20 voucher', cta: 'Shop bundles', url: '/collections/our-full-lawn-care-range',
-        gift: { key: 'voucher', needs: 'bundle' } },
-      { n: 12, reveal: '20% off|sitewide', tag: '20% off', pos: 'center 55%', look: 'red', title: '20% off sitewide.', text: 'The final day. Everything 20% off, plus a free Lawn Program.',
-        bar: 'Final day: 20% off sitewide + free Lawn Program', cta: 'Shop 20% off', url: '/collections/all',
-        sale: { pct: 20, only: 'all' }, gift: { key: 'program' } }
+      { n: 10, photo: 8, tag: '3 for 2', pos: 'center 45%', look: 'dark', title: 'Buy 2 Rescues, get 1 free.', text: 'Back by popular demand! Three Rescue Dog Wee Repair for the price of two, today only.',
+        bar: 'Back by popular demand: buy 2 Rescues, get 1 free', cta: 'Shop Rescue', url: '/products/rescue-dog-wee-repair',
+        priceTag: { text: 'BUY 2, GET 1 FREE', only: 'rescue' }, rescueThree: true },
+      { n: 11, reveal: '20% off|+ $20 voucher', tag: '20% off', pos: 'center 55%', look: 'leaf', title: '20% off sitewide, plus $20 back.', text: 'Everything 20% off, and orders over $150 get a $20 voucher for next time.',
+        bar: '20% off sitewide + a $20 voucher on orders over $150', cta: 'Shop 20% off', url: '/collections/all',
+        sale: { pct: 20, only: 'all' }, gift: { key: 'voucher', min: 15000 } },
+      { n: 12, reveal: '$20 voucher|with any order', tag: '$20 back', pos: 'center 55%', look: 'red', title: 'A $20 voucher with any order.', text: 'The final day. Every order gets a $20 voucher for next time.',
+        bar: 'Final day: a $20 voucher with any order', cta: 'Shop now', url: '/collections/all',
+        gift: { key: 'voucher' } }
     ]
   };
 </script>
