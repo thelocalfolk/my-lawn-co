@@ -300,6 +300,7 @@
   {%- render 'bf-cart-extras', part: 'script' -%}
   {%- render 'bf-sale-price' -%}
   {%- render 'lm-config' -%}
+  {%- render 'bd-config' -%}
   {%- render 'foxify-head' -%}</head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
@@ -307,6 +308,7 @@
       {{ 'accessibility.skip_to_text' | t }}
     </a>
     {%- render 'lm-bar' -%}
+    {%- render 'bd-bar' -%}
 
     {%- if settings.cart_type == 'drawer' -%}
       {%- render 'cart-drawer' -%}

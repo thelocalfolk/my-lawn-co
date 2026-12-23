@@ -1,0 +1,170 @@
+{%- comment -%}
+  Boxing Day homepage hero: headline, offer and prize ticket on the left, the six sale products on the right.
+  Shows only between the dates in Theme settings > "Boxing Day sale" (snippets/bd-config.liquid); the everyday
+  hero steps aside while it is on. Preview any time with ?bd=1.
+{%- endcomment -%}
+{{ 'mlc-home.css' | asset_url | stylesheet_tag }}
+{%- assign bd_keep = 100 | minus: section.settings.percent -%}
+<section class="mlc bd-hero" id="bd-hero-{{ section.id }}" aria-labelledby="bd-title-{{ section.id }}">
+  <div class="mlc__wrap bd-hero__in">
+    <div class="bd-hero__copy">
+      <h1 class="bd-hero__title" id="bd-title-{{ section.id }}">{{ section.settings.heading | escape | newline_to_br }}</h1>
+      {%- if section.settings.offer != blank -%}<p class="bd-hero__offer">{{ section.settings.offer | escape }}</p>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="bd-hero__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+      <div class="bd-hero__row">
+        {%- if section.settings.button_label != blank -%}
+          <a class="mlc__btn mlc__btn--leaf" href="{{ section.settings.button_url | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} {% render 'mlc-icon', name: 'arrow' %}</a>
+        {%- endif -%}
+        <p class="bd-hero__timer">{{ settings.bd_timer_label | escape }} <strong data-bd-left></strong></p>
+      </div>
+      {%- if section.settings.prize != blank -%}
+        <div class="bd-ticket">
+          <p class="bd-ticket__stub">
+            <span>{{ section.settings.prize_before | escape }}</span>
+            <strong>{{ section.settings.prize | escape }}</strong>
+            <span>{{ section.settings.prize_after | escape }}</span>
+          </p>
+          <div class="bd-ticket__body">
+            <p class="bd-ticket__title">{{ section.settings.draw_title | escape }}</p>
+            <p>{{ section.settings.draw_text | escape }}</p>
+            {%- if section.settings.terms_label != blank -%}
+              <p class="bd-ticket__terms">{% if section.settings.terms_url != blank %}<a href="{{ section.settings.terms_url }}">{{ section.settings.terms_label | escape }}</a>{% else %}{{ section.settings.terms_label | escape }}{% endif %}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.small != blank -%}<p class="bd-hero__small">{{ section.settings.small | escape }}</p>{%- endif -%}
+    </div>
+    <ul class="bd-hero__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        {%- if p != blank -%}
+          {%- liquid
+            assign v = p.selected_or_first_available_variant
+            assign name = block.settings.name | default: p.title
+            assign img = p.metafields.custom.pp_hotspots_image.value | default: p.featured_image
+            if block.settings.image != blank
+              assign img = block.settings.image
+            endif
+          -%}
+          <li class="bd-card" {{ block.shopify_attributes }}>
+            <a class="bd-card__link" href="{{ p.url }}">
+              {%- if img != blank -%}
+                {{ img | image_url: width: 600 | image_tag: widths: '200, 300, 400, 600', sizes: '(max-width: 989px) 45vw, 190px', class: 'bd-card__img', alt: '' }}
+              {%- endif -%}
+              <span class="bd-card__name">{{ name | escape }}</span>
+            </a>
+            <p class="bd-card__price">
+              <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+              <s>{{ v.price | money }}</s>
+              <strong>{{ v.price | times: bd_keep | divided_by: 100.0 | round | money }}</strong>
+              <span class="bd-card__note">{{ section.settings.price_note | escape }}</span>
+            </p>
+            {%- if v.available -%}
+              <button type="button" class="bd-card__add" data-bf-cup-add="{{ v.id }}" aria-label="{{ 'products.product.add_to_cart' | t }}: {{ name | escape }}">{{ 'products.product.add_to_cart' | t }}</button>
+            {%- else -%}
+              <button type="button" class="bd-card__add" disabled>{{ 'products.product.sold_out' | t }}</button>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+<style>
+  .bd-hero { background: #09552B; color: #FFFEFA; }
+  .bd-hero p { margin: 0; }
+  .bd-hero .bd-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(3.2rem, 4.5vw, 6.4rem); align-items: center; padding-top: clamp(3.2rem, 4.5vw, 6.4rem); padding-bottom: clamp(3.2rem, 4.5vw, 6.4rem); }
+  .bd-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
+  .bd-hero__title { margin: 0; font-size: clamp(7.4rem, 8.6vw, 12.4rem); line-height: .86; letter-spacing: -.045em; font-weight: 800; color: #FFFEFA; }
+  .bd-hero .bd-hero__offer { margin-top: 1rem; background: #71C27A; color: #0D301F; font-size: clamp(2.6rem, 2.4vw, 3.4rem); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; padding: 1.4rem 2rem; border-radius: 1.4rem; }
+  .bd-hero__text { font-size: 1.8rem; line-height: 1.5; color: #E3EEE5; max-width: 48rem; }
+  .bd-hero__row { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem 2.4rem; }
+  .bd-hero .bd-hero__timer { color: #FFFEFA; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+  .bd-hero__small { font-size: 1.3rem; line-height: 1.5; color: #C9DDCE; }
+  .bd-ticket { display: flex; width: 100%; max-width: 56rem; margin-top: .8rem; color: #0D301F; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .25)); }
+  .bd-ticket .bd-ticket__stub { background: #7FA3CB; padding: 2rem 2.2rem; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 1.6rem 0 0 1.6rem; border-right: 3px dashed rgba(13, 48, 31, .35); font-size: 2.2rem; font-weight: 800; line-height: 1;
+    -webkit-mask: radial-gradient(circle 11px at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 11px at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+  .bd-ticket__stub strong { font-size: 6.2rem; line-height: 1; font-weight: 900; letter-spacing: -.05em; }
+  .bd-ticket__body { flex: 1; background: #FFFEFA; padding: 1.8rem 2rem 1.8rem 2.4rem; border-radius: 0 1.6rem 1.6rem 0; font-size: 1.5rem; line-height: 1.4;
+    -webkit-mask: radial-gradient(circle 11px at 0 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at 0 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 11px at 0 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at 0 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+  .bd-hero .bd-ticket__title { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin-bottom: .6rem; }
+  .bd-hero .bd-ticket__terms { margin-top: .4rem; font-size: 1.4rem; }
+  .bd-ticket__terms a { color: #09552B; font-weight: 600; text-underline-offset: .2em; }
+  .bd-hero__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+  .bd-card { background: #fff; color: #0D301F; border-radius: 1.6rem; overflow: hidden; display: flex; flex-direction: column; }
+  .bd-card__link { color: #0D301F; text-decoration: none; display: block; }
+  .bd-card__img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; padding: 1.6rem 1.4rem .4rem; box-sizing: border-box; }
+  .bd-card__name { display: block; padding: 1.2rem 1.2rem 0; font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+  .bd-card__link:hover .bd-card__name { text-decoration: underline; text-underline-offset: .2em; }
+  .bd-hero .bd-card__price { padding: .4rem 1.2rem 1.2rem; font-size: 1.3rem; line-height: 1.4; color: #4A6656; margin-bottom: auto; }
+  .bd-card__price strong { font-size: 1.6rem; color: #09552B; }
+  .bd-card__note { display: block; }
+  .bd-card__add { margin: 0 1.2rem 1.2rem; min-height: 4.4rem; border: 0; border-radius: 1.2rem; background: #09552B; color: #fff; font: inherit; font-size: 1.4rem; font-weight: 700; cursor: pointer; }
+  .bd-card__add:hover { background: #0D301F; }
+  .bd-card__add[aria-busy="true"] { opacity: .6; cursor: progress; }
+  .bd-card__add[disabled] { background: #5F7A67; cursor: default; }
+  .bd-hero a:focus-visible, .bd-hero button:focus-visible { outline: 3px solid #7FA3CB; outline-offset: 3px; box-shadow: none; }
+  @media (max-width: 989px) { .bd-hero .bd-hero__in { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 749px) {
+    .bd-hero .bd-hero__in { gap: 2.8rem; padding-left: 1.6rem; padding-right: 1.6rem; }
+    .bd-hero__copy { gap: 1.6rem; }
+    .bd-hero__title { font-size: min(7.8rem, 20vw); }
+    .bd-hero .bd-hero__offer { font-size: min(2.7rem, 6.9vw); padding: 1.2rem 1.6rem; }
+    .bd-hero__text { font-size: 1.6rem; }
+    .bd-ticket .bd-ticket__stub { padding: 1.4rem; font-size: 1.8rem; }
+    .bd-ticket__stub strong { font-size: 4.4rem; }
+    .bd-ticket__body { padding: 1.4rem 1.4rem 1.4rem 1.8rem; font-size: 1.4rem; }
+    .bd-hero .bd-ticket__title { font-size: 1.7rem; }
+    .bd-hero__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+  }
+</style>
+<script>
+  (function () {
+    // the shared add handler (bf-cart-extras) leaves the button busy, so free it up for the next add
+    var hero = document.getElementById('bd-hero-{{ section.id }}');
+    if (!hero) return;
+    hero.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-bf-cup-add]');
+      if (btn) setTimeout(function () { btn.removeAttribute('aria-busy'); }, 2000);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Boxing Day hero",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "paragraph", "content": "Shows only between the dates in Theme settings > Boxing Day sale. Preview any time by adding ?bd=1 to the homepage URL." },
+    { "type": "textarea", "id": "heading", "label": "Headline", "default": "Boxing\nDay Sale" },
+    { "type": "text", "id": "offer", "label": "Offer", "default": "Buy any 3, get 30% off" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Mix and match any three. Your discount comes off in the cart, no code needed." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Shop the sale" },
+    { "type": "url", "id": "button_url", "label": "Button link" },
+    { "type": "header", "content": "Prize ticket" },
+    { "type": "text", "id": "prize_before", "label": "Above the prize", "default": "Win a" },
+    { "type": "text", "id": "prize", "label": "Prize", "default": "$500", "info": "Leave empty to hide the ticket." },
+    { "type": "text", "id": "prize_after", "label": "Below the prize", "default": "voucher" },
+    { "type": "text", "id": "draw_title", "label": "Ticket heading", "default": "Your next lawn haul could be on us!" },
+    { "type": "textarea", "id": "draw_text", "label": "Ticket text", "default": "Every order goes in the draw to win a $500 My Lawn Co voucher. Order by Monday night to be in it." },
+    { "type": "text", "id": "terms_label", "label": "Terms wording", "default": "T&Cs apply" },
+    { "type": "url", "id": "terms_url", "label": "Terms page" },
+    { "type": "header", "content": "Products" },
+    { "type": "range", "id": "percent", "label": "Percent off shown on the cards", "min": 5, "max": 50, "step": 5, "unit": "%", "default": 30 },
+    { "type": "text", "id": "price_note", "label": "Price note", "default": "each when you buy 3" },
+    { "type": "textarea", "id": "small", "label": "Small print", "default": "30% off excludes bundles, subscriptions and the Ultimate Lawn Program. Ends 11:59pm AEDT Monday 28 December." }
+  ],
+  "blocks": [
+    { "type": "product", "name": "Product", "settings": [
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "text", "id": "name", "label": "Short name" },
+      { "type": "image_picker", "id": "image", "label": "Image", "info": "Leave empty to use the product's cut-out image." }
+    ] }
+  ],
+  "presets": [{ "name": "Boxing Day hero" }]
+}
+{% endschema %}

@@ -1590,5 +1590,50 @@
         "label": "Rescue (free gift)"
       }
     ]
+  },
+  {
+    "name": "Boxing Day sale",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Turns the Boxing Day top bar and homepage hero on and off by itself. Preview any time by adding ?bd=1 to a URL. The discount is separate: Shopify admin > Discounts."
+      },
+      {
+        "type": "checkbox",
+        "id": "bd_enable",
+        "label": "Enable Boxing Day sale",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "bd_start",
+        "label": "Starts",
+        "default": "2026-12-26T00:01:00+11:00"
+      },
+      {
+        "type": "text",
+        "id": "bd_end",
+        "label": "Ends",
+        "default": "2026-12-29T00:00:00+11:00",
+        "info": "Sydney time (+11:00)."
+      },
+      {
+        "type": "text",
+        "id": "bd_bar_text",
+        "label": "Top bar text",
+        "default": "Boxing Day sale: buy any 3, get 30% off + your chance to win a $500 voucher"
+      },
+      {
+        "type": "url",
+        "id": "bd_bar_link",
+        "label": "Top bar link"
+      },
+      {
+        "type": "text",
+        "id": "bd_timer_label",
+        "label": "Countdown label",
+        "default": "Ends in"
+      }
+    ]
   }
 ]

@@ -1,0 +1,9 @@
+{%- comment -%} Boxing Day sale top bar. Copy: Theme settings > "Boxing Day sale". Shown by snippets/bd-config.liquid. {%- endcomment -%}
+{%- if settings.bd_enable and settings.bd_bar_text != blank -%}
+  <div class="bd-bar" role="region" aria-label="{{ 'sections.header.announcement' | t }}">
+    <a class="bd-bar__in" href="{{ settings.bd_bar_link | default: routes.root_url }}">
+      <span class="bd-bar__text">{{ settings.bd_bar_text | escape }}</span>
+      <span class="bd-bar__timer">{{ settings.bd_timer_label | escape }} <span data-bd-left></span></span>
+    </a>
+  </div>
+{%- endif -%}

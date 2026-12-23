@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "lm_hero": {
@@ -1292,9 +1301,69 @@
         "heading": "Questions, answered",
         "open_first": true
       }
+    },
+    "bd_hero": {
+      "type": "bd-hero",
+      "blocks": {
+        "p1": {
+          "type": "product",
+          "settings": {
+            "product": "rescue-dog-wee-repair",
+            "name": "Rescue"
+          }
+        },
+        "p2": {
+          "type": "product",
+          "settings": {
+            "product": "grow-granular-fertiliser",
+            "name": "Grow"
+          }
+        },
+        "p3": {
+          "type": "product",
+          "settings": {
+            "product": "thrive-liquid-fertiliser",
+            "name": "Thrive"
+          }
+        },
+        "p4": {
+          "type": "product",
+          "settings": {
+            "product": "vital-wetting-agent",
+            "name": "Vital"
+          }
+        },
+        "p5": {
+          "type": "product",
+          "settings": {
+            "product": "enrich",
+            "name": "Enrich"
+          }
+        },
+        "p6": {
+          "type": "product",
+          "settings": {
+            "product": "revive-traces",
+            "name": "Revive"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "settings": {
+        "button_url": "shopify://collections/our-full-lawn-care-range",
+        "terms_url": "shopify://pages/boxing-day-draw-terms"
+      }
     }
   },
   "order": [
+    "bd_hero",
     "lm_hero",
     "mlc_hero",
     "mlc_trust",
