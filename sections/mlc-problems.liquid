@@ -1,0 +1,59 @@
+{%- comment -%} Everyday homepage: "Shop by problem" cards (photo, problem, the product that fixes it). {%- endcomment -%}
+{{ 'mlc-home.css' | asset_url | stylesheet_tag }}
+<section class="mlc mlc-problems mlc__pad">
+  <div class="mlc__wrap">
+    <div class="mlc__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<span class="mlc__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2 class="mlc__h2">{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a class="mlc__link" href="{{ section.settings.link_url | default: '#lawn-quiz' }}">{{ section.settings.link_label }} →</a>
+      {%- endif -%}
+    </div>
+    <ul class="mlc-problems__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="mlc-problems__card" href="{{ block.settings.url | default: '/collections/all' }}">
+            {%- render 'mlc-img', image: block.settings.image, asset: block.settings.asset, alt: block.settings.title, sizes: '(min-width: 990px) 300px, 50vw' -%}
+            <span class="mlc-problems__body">
+              {%- if block.settings.tag != blank -%}<span class="mlc-problems__tag">{{ block.settings.tag }}</span>{%- endif -%}
+              <span class="mlc-problems__title">{{ block.settings.title }}</span>
+              <span class="mlc-problems__fix">{{ block.settings.fix }} →</span>
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- render 'mlc-quiz-link' -%}
+
+{% schema %}
+{
+  "name": "MLC shop by problem",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "SHOP BY PROBLEM" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What's your lawn's biggest problem?" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Not sure? Take the quiz" },
+    { "type": "url", "id": "link_url", "label": "Link", "info": "Leave empty to open the lawn quiz popup." }
+  ],
+  "blocks": [
+    {
+      "type": "problem",
+      "name": "Problem",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "asset", "label": "Fallback photo (theme file)", "info": "Used when no photo is picked." },
+        { "type": "text", "id": "tag", "label": "Tag", "info": "e.g. MOST COMMON" },
+        { "type": "text", "id": "title", "label": "Problem", "default": "Dog wee patches" },
+        { "type": "text", "id": "fix", "label": "Fix", "default": "RESCUE Dog Wee Repair" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "MLC shop by problem", "blocks": [{ "type": "problem" }, { "type": "problem" }, { "type": "problem" }, { "type": "problem" }] }]
+}
+{% endschema %}

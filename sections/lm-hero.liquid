@@ -1,0 +1,50 @@
+{%- comment -%}
+  12 Days of Lawnmas homepage hero: a festive red advent calendar. Today's offer and countdown on the left,
+  a 4 x 3 calendar grid (10-21 Dec) on the right. Today's door stands open on a real My Lawn Co photo,
+  past days show what the deal was, later days stay closed so the offers are a surprise.
+  Filled by assets/lawnmas.js from the schedule in snippets/lm-config.liquid. Hidden outside 10-21 Dec.
+  Preview with ?lm_day=1..12. Photos: assets/lm-photo-01.jpg ... lm-photo-12.jpg.
+{%- endcomment -%}
+{%- capture lm_photos -%}[{%- for i in (1..12) -%}{%- if i < 10 -%}{%- assign f = 'lm-photo-0' | append: i | append: '.jpg' -%}{%- else -%}{%- assign f = 'lm-photo-' | append: i | append: '.jpg' -%}{%- endif -%}{{ f | asset_url | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endcapture -%}
+<section class="lm-hero" data-lm-hero data-lm-photos="{{ lm_photos | escape }}" hidden>
+  <svg class="lm-hero__stars" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="none">
+    <defs><path id="lm-star" d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z"/></defs>
+    <use href="#lm-star" x="40" y="60"/><use href="#lm-star" x="560" y="30"/><use href="#lm-star" x="1150" y="40"/>
+    <use href="#lm-star" x="60" y="540"/><use href="#lm-star" x="470" y="560"/><use href="#lm-star" x="1160" y="560"/><use href="#lm-star" x="1180" y="300"/>
+  </svg>
+  <div class="lm-hero__inner page-width">
+    <div class="lm-hero__copy">
+      <p class="lm-hero__script">the 12 days of Lawnmas</p>
+      <span class="lm-hero__day">Day <span data-lm-daynum>1</span> of 12</span>
+      <h2 class="lm-hero__title" data-lm-title></h2>
+      <p class="lm-hero__text" data-lm-text></p>
+      <div class="lm-hero__timer">
+        <span class="lm-hero__label">Today only · ends in</span>
+        <span class="lm-units" data-lm-units aria-live="off">
+          <span><b data-lm-h>00</b><i>hrs</i></span>
+          <span><b data-lm-m>00</b><i>mins</i></span>
+          <span><b data-lm-s>00</b><i>secs</i></span>
+        </span>
+      </div>
+      <div class="lm-hero__actions">
+        <a class="lm-hero__btn" data-lm-cta href="/collections/all">Shop now</a>
+      </div>
+      <p class="lm-hero__xmas" data-lm-xmas hidden></p>
+      <p class="lm-hero__small">While stocks last. A new door opens every day at midnight.</p>
+    </div>
+    <div class="lm-hero__cal">
+      <ol class="lm-cal" data-lm-cal aria-label="The 12 days of Lawnmas"></ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lawnmas hero",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Shows only during the 12 Days of Lawnmas (10–21 Dec). Copy lives in snippets/lm-config.liquid. Preview a day by adding ?lm_day=3 to the URL." }
+  ],
+  "presets": [{ "name": "Lawnmas hero" }]
+}
+{% endschema %}

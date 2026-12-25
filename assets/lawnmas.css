@@ -1,0 +1,181 @@
+/* 12 Days of Lawnmas. My Lawn Co brand colours and fonts (Inter). See snippets/lm-config.liquid. */
+:root {
+  --lm-ink: #0D301F;
+  --lm-cream: #FFFEFA;
+  --lm-leaf: #71C27A;
+  --lm-sky: #A9C8EE;
+  --lm-red: #09552B; /* accent: brand green (name kept from the first draft) */
+  --lm-bg: var(--lm-cream);
+  --lm-fg: var(--lm-ink);
+  --lm-badge-bg: var(--lm-ink);
+  --lm-badge-fg: var(--lm-leaf);
+  --lm-btn-bg: var(--lm-red);
+  --lm-btn-fg: #fff;
+}
+.lm-look-dark { --lm-bg: var(--lm-ink); --lm-fg: #fff; --lm-badge-bg: var(--lm-leaf); --lm-badge-fg: var(--lm-ink); }
+.lm-look-leaf { --lm-bg: var(--lm-leaf); }
+.lm-look-sky { --lm-bg: var(--lm-sky); }
+.lm-look-red { --lm-bg: var(--lm-red); --lm-fg: #fff; --lm-badge-bg: #fff; --lm-badge-fg: var(--lm-red); --lm-btn-bg: var(--lm-ink); }
+
+/* ---- top bar ---- */
+.lm-bar[hidden] { display: none; }
+.lm-bar { background: #0D301F; color: #fff; font-family: Inter, var(--font-body-family), sans-serif; }
+.lm-look-red .lm-bar { background: var(--lm-ink); }
+.lm-bar__in { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 14px; padding: 9px 16px; color: #fff; text-decoration: none; font-size: 14px; line-height: 1.3; text-align: center; }
+.lm-bar__day { padding: 3px 9px; border-radius: 999px; background: #fff; color: var(--lm-red); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.lm-look-red .lm-bar__day { color: var(--lm-ink); }
+.lm-bar__text { font-weight: 800; }
+.lm-bar__timer { font-weight: 600; opacity: .92; white-space: nowrap; }
+.lm-bar__timer b { font-variant-numeric: tabular-nums; font-weight: 800; }
+.lm-bar__cta { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+/* one bar: slides share one spot and fade between each other; the old blue bar is hidden while Lawnmas runs */
+.lm-bar__track { display: grid; }
+.lm-bar__slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+.lm-bar__slide.is-on { opacity: 1; visibility: visible; }
+.lm-bar__text--caps { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+.lm-one-bar .utility-bar { display: none; }
+@media (max-width: 749px) {
+  .lm-bar__in { font-size: 13px; padding: 8px 12px; gap: 3px 10px; }
+  .lm-bar__cta { display: none; }
+}
+
+/* ---- homepage hero: a red advent calendar, today's door open on a real photo ---- */
+.lm-hero[hidden] { display: none; }
+.lm-hero { --lm-r: #0D301F; --lm-line: rgba(113, 194, 122, .35); --lm-cr: #FFFEFA; position: relative; overflow: hidden; color: var(--lm-cr); font-family: Inter, var(--font-body-family), sans-serif; background: radial-gradient(120% 90% at 70% 40%, #0F4A2A 0%, #0D301F 60%, #08201A 100%); }
+.lm-hero__stars { position: absolute; inset: 0; width: 100%; height: 100%; fill: #71C27A; opacity: .35; pointer-events: none; }
+.lm-hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 40px 56px; align-items: center; padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(40px, 5vw, 72px); }
+.lm-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.lm-hero__copy p { margin: 0; }
+.lm-hero__script { color: #71C27A; font-size: clamp(14px, 1.2vw, 17px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1; }
+.lm-hero__day { padding: 7px 14px 6px; border-radius: 999px; background: #71C27A; color: #0D301F; font-size: 13px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.lm-hero__title { margin: 0; color: inherit; font-family: inherit; overflow-wrap: normal; word-break: normal; hyphens: none; font-size: clamp(34px, 3.8vw, 60px); line-height: 1; font-weight: 900; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }
+.lm-hero__text { max-width: 480px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; font-weight: 500; }
+.lm-hero__timer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 2px; }
+.lm-hero__label { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.lm-hero .lm-units span { background: var(--lm-cr); color: #0D301F; }
+.lm-hero__btn { display: inline-flex; align-items: center; padding: 17px 34px; border-radius: 999px; background: #71C27A; color: #0D301F !important; font-size: 17px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; box-shadow: 0 8px 0 rgba(0, 0, 0, .3); transition: transform .15s, box-shadow .15s; }
+.lm-hero__btn:hover { transform: translateY(2px); box-shadow: 0 6px 0 rgba(0, 0, 0, .3); }
+.lm-hero__xmas { font-size: 14px; font-weight: 700; }
+.lm-hero__xmas::before { content: '\1F381\00a0'; }
+.lm-hero__xmas[hidden] { display: none; }
+.lm-hero__small { font-size: 13px; opacity: .8; }
+
+.lm-units { display: inline-flex; gap: 6px; }
+.lm-units span { min-width: 52px; padding: 7px 4px 6px; border-radius: 10px; background: var(--lm-badge-bg); color: var(--lm-badge-fg); text-align: center; line-height: 1; }
+.lm-units b { display: block; font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.lm-units i { display: block; margin-top: 3px; font-size: 10px; font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; opacity: .85; }
+
+/* the calendar grid */
+.lm-hero__caltitle { margin: 0 0 14px; font-size: clamp(16px, 1.5vw, 22px); font-weight: 900; letter-spacing: -.01em; text-align: center; }
+.lm-cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--lm-line); border-left: 1px solid var(--lm-line); }
+.lm-cal__day { position: relative; aspect-ratio: 1 / .86; padding: 12px 14px; border-right: 1px solid var(--lm-line); border-bottom: 1px solid var(--lm-line); display: flex; flex-direction: column; justify-content: space-between; }
+.lm-cal__date { font-size: clamp(22px, 2vw, 32px); font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+.lm-cal__what { font-size: clamp(11px, .95vw, 14px); font-weight: 900; letter-spacing: .02em; text-transform: uppercase; line-height: 1.15; max-width: 62%; }
+.lm-cal__day--past .lm-cal__date, .lm-cal__day--past .lm-cal__what { opacity: .5; }
+.lm-cal__day--past .lm-cal__what s { text-decoration-thickness: 2px; }
+.lm-cal__gift { align-self: flex-end; width: 26px; height: 26px; color: #71C27A; opacity: .8; }
+/* today: a recessed box with the photo, door swung open */
+.lm-cal__day--now { z-index: 2; padding: 0; }
+.lm-cal__box { position: absolute; inset: 6%; perspective: 1400px; }
+.lm-cal__win { position: absolute; inset: 0; overflow: hidden; background: #FFFEFA center / cover no-repeat; box-shadow: inset 0 0 0 5px #FFFEFA; }
+.lm-cal__win::after { content: ''; position: absolute; inset: 0; box-shadow: inset 10px 12px 26px rgba(0, 20, 10, .5); }
+.lm-cal__win--text { padding: 4px !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; text-align: center; color: #0D301F; }
+.lm-cal__win--text::after { box-shadow: inset 6px 8px 18px rgba(0, 20, 10, .22); }
+.lm-cal__win--text b { font-size: clamp(24px, 2.7vw, 42px); font-weight: 900; letter-spacing: -.035em; line-height: .95; }
+.lm-cal__win--text small { font-size: clamp(11px, 1.05vw, 15px); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #09552B; }
+.lm-cal__door { position: absolute; inset: 0; background: linear-gradient(90deg, #5FB06A, #71C27A); transform-origin: 0 50%; transition: transform 1.4s cubic-bezier(.3, .1, .15, 1); box-shadow: -10px 10px 24px rgba(0, 0, 0, .35); display: flex; align-items: flex-start; padding: 10px 12px; color: #0D301F; }
+.lm-cal__door b { font-size: clamp(22px, 2vw, 32px); font-weight: 900; letter-spacing: -.03em; line-height: 1; transition: opacity .4s .4s; }
+.lm-open .lm-cal__day--now .lm-cal__door, .lm-peek .lm-cal__door { transform: rotateY(-112deg); }
+.lm-open .lm-cal__day--now .lm-cal__door b, .lm-peek .lm-cal__door b { opacity: 0; }
+/* first column: hinge on the right so the door doesn't swing off the page */
+.lm-cal__day--edge .lm-cal__door { transform-origin: 100% 50%; box-shadow: 10px 10px 24px rgba(0, 0, 0, .35); }
+.lm-open .lm-cal__day--edge.lm-cal__day--now .lm-cal__door, .lm-peek.lm-cal__day--edge .lm-cal__door { transform: rotateY(112deg); }
+.lm-cal__tag { position: absolute; left: 50%; bottom: -12px; z-index: 3; transform: translateX(-50%) rotate(-3deg); padding: 6px 12px 5px; border-radius: 999px; background: #71C27A; color: #0D301F; font-size: clamp(11px, .9vw, 13px); font-weight: 900; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 14px rgba(0, 0, 0, .35); }
+
+@media (max-width: 989px) {
+  .lm-hero__inner { grid-template-columns: minmax(0, 1fr); padding-top: 56px; padding-bottom: 36px; }
+  .lm-hero__copy { align-items: center; text-align: center; }
+  .lm-hero__timer { justify-content: center; }
+  .lm-cal__day { padding: 7px 8px; }
+  .lm-cal__what { font-size: 9px; letter-spacing: 0; }
+  .lm-cal__gift { width: 18px; height: 18px; }
+  .lm-cal__tag { font-size: 10px; padding: 4px 8px 3px; bottom: -9px; }
+  .lm-cal__door { padding: 6px 7px; }
+  .lm-cal__win--text { padding: 4px; gap: 2px; }
+  .lm-cal__win--text b { font-size: 19px; letter-spacing: -.04em; }
+  .lm-cal__win--text small { font-size: 8.5px; letter-spacing: .02em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lm-cal__door, .lm-cal__door b { transition: none; }
+}
+
+/* ---- Christmas lights: a sagging wire with twinkling bulbs under the header ---- */
+.header-wrapper { position: relative; }
+.lm-lights { position: absolute; left: 0; right: 0; top: 100%; height: 76px; z-index: 3; display: flex; overflow: hidden; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='44'%3E%3Cpath d='M0 2 Q38 26 76 2' fill='none' stroke='%23051A10' stroke-width='2.2'/%3E%3C/svg%3E") repeat-x 0 0 / 76px 44px; }
+.lm-bulb { position: relative; flex: 0 0 76px; height: 76px; }
+.lm-bulb::before { content: ''; position: absolute; left: 34px; top: 12px; width: 8px; height: 6px; border-radius: 1px; background: #16301F; }
+.lm-bulb::after { content: ''; position: absolute; left: 31px; top: 17px; width: 14px; height: 20px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--c); box-shadow: 0 0 10px 3px var(--g), 0 0 26px 8px var(--g); animation: lm-twinkle 2.6s ease-in-out infinite; }
+.lm-bulb:nth-child(2n)::after { animation-delay: -.9s; animation-duration: 3.1s; }
+.lm-bulb:nth-child(3n)::after { animation-delay: -1.7s; animation-duration: 2.2s; }
+.lm-bulb:nth-child(5n)::after { animation-delay: -.4s; animation-duration: 3.5s; }
+.lm-bulb--warm { --c: #FFF1C9; --g: rgba(255, 210, 110, .6); }
+.lm-bulb--gold { --c: #FFD36E; --g: rgba(255, 190, 70, .6); }
+.lm-bulb--leaf { --c: #B6F2BC; --g: rgba(113, 194, 122, .7); }
+.lm-bulb--sky { --c: #CFE2F8; --g: rgba(127, 163, 203, .7); }
+@keyframes lm-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .65; } }
+@media (max-width: 749px) { .lm-lights { height: 62px; background-size: 60px 36px; } .lm-bulb { flex-basis: 60px; height: 62px; } .lm-bulb::before { left: 27px; top: 10px; width: 7px; } .lm-bulb::after { left: 24px; top: 14px; width: 12px; height: 17px; } }
+@media (prefers-reduced-motion: reduce) { .lm-bulb::after { animation: none; } }
+
+/* ---- product page strip ---- */
+.lm-strip[hidden], .lm-strip [hidden] { display: none !important; }
+.lm-strip { margin: 16px 0 4px; padding: 16px 18px; border-radius: 14px; background: var(--lm-bg); color: var(--lm-fg); border: 2px solid var(--lm-ink); font-family: inherit; }
+.lm-strip p { margin: 0; }
+.lm-strip__eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.lm-strip__title { margin-top: 4px !important; font-size: 21px; line-height: 1.15; font-weight: 900; letter-spacing: -.02em; }
+.lm-strip__text { margin-top: 6px !important; font-size: 14px; line-height: 1.45; }
+.lm-strip__timer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed currentColor; }
+.lm-strip__label { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.lm-strip .lm-units span { min-width: 48px; }
+.lm-strip .lm-units b { font-size: 20px; }
+.lm-strip__btn { display: block; width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 999px; background: var(--lm-red); color: #fff; font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
+.lm-strip__link { display: inline-block; margin-top: 12px; color: inherit; font-size: 14px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+/* during Lawnmas the Black Friday strip has nothing to say */
+.lm-on .bf-strip { display: none !important; }
+
+/* ---- prices ---- */
+.lm-tag { display: inline-block; margin-left: 8px; vertical-align: middle; }
+.lm-price .bf-price__tag, .lm-tag { background: var(--lm-red); color: #fff; }
+
+/* ---- cart drawer ---- */
+.lm-cart[hidden] { display: none; }
+.lm-cart { margin: 0 0 8px; padding: 11px 14px; border-radius: 12px; background: #EEF7EF; border: 1.5px solid var(--lm-red); color: var(--lm-ink); }
+.lm-cart--done { background: #EAF7E4; border-color: #4FA33A; }
+.lm-cart p { margin: 0; }
+.lm-cart__eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--lm-red); }
+.lm-cart--done .lm-cart__eyebrow { color: #2F7A22; }
+.lm-cart__text { margin-top: 2px !important; font-size: 14px; line-height: 1.35; font-weight: 600; }
+.lm-cart__text strong { font-weight: 900; }
+.lm-cart__track { height: 8px; margin-top: 8px; border-radius: 999px; background: rgba(11, 43, 28, .12); overflow: hidden; }
+.lm-cart__track span { display: block; height: 100%; border-radius: inherit; background: var(--lm-red); transition: width .4s ease; }
+.lm-cart--done .lm-cart__track span { background: #4FA33A; }
+/* day 5: free shipping on every order, so the "$X away from free shipping" bar goes */
+.lm-free-ship .bf-ship { display: none !important; }
+.lm-price .bf-price__was { margin-left: 2px; }
+.lm-price { column-gap: 10px; }
+/* lights only while the header sits at the top of the page, so they never hang over content */
+.scrolled-past-header .lm-lights, .header-wrapper--hidden .lm-lights { display: none; }
+.lm-cal__date small, .lm-cal__door b small { display: block; margin-bottom: 3px; font-size: .36em; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+/* later days: a closed door you can open to peek, the deal is blurred until its day */
+.lm-cal__day--next { padding: 0; }
+.lm-cal__peek { display: block; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; inset: 6%; }
+.lm-cal__door--shut { background: #134A2D; color: var(--lm-cr, #FFFEFA); flex-direction: column; justify-content: space-between; box-shadow: inset 0 0 0 1px rgba(113, 194, 122, .35); transition: transform .9s cubic-bezier(.3, .1, .15, 1), background .2s; }
+.lm-cal__peek:hover .lm-cal__door--shut { background: #18573A; }
+.lm-cal__door--shut .lm-cal__gift { align-self: flex-end; }
+.lm-peek .lm-cal__door--shut { box-shadow: -10px 10px 24px rgba(0, 0, 0, .35); }
+.lm-cal__win--soon { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #0D301F; text-align: center; }
+.lm-cal__win--soon b { font-size: clamp(40px, 4.4vw, 70px); font-weight: 900; line-height: 1; filter: blur(5px); opacity: .7; }
+.lm-cal__win--soon small { font-size: clamp(9px, .85vw, 12px); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #09552B; }
+@media (max-width: 989px) { .lm-cal__win--soon b { font-size: 30px; filter: blur(3px); } .lm-cal__win--soon small { font-size: 7.5px; } }
+.lm-cal__day--next:not(.lm-peek) .lm-cal__door--shut { box-shadow: inset 0 0 0 1px rgba(113, 194, 122, .35); }
+.lm-cal__day--now .lm-cal__box { cursor: pointer; }

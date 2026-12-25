@@ -1,0 +1,16 @@
+{%- comment -%}
+  Any link to #lawn-quiz opens the Klaviyo lawn quiz popup (form WHkVTT) instead of jumping.
+  Safe to render more than once.
+{%- endcomment -%}
+<script>
+  if (!window.mlcQuizLink) {
+    window.mlcQuizLink = true;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#lawn-quiz"]');
+      if (!a) return;
+      e.preventDefault();
+      window._klOnsite = window._klOnsite || [];
+      window._klOnsite.push(['openForm', {{ settings.mlc_quiz_form | default: 'WHkVTT' | json }}]);
+    });
+  }
+</script>

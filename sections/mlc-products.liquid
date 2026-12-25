@@ -1,0 +1,80 @@
+{%- comment -%}
+  Everyday homepage product row (used twice: Best sellers, and Bundles). Each block is one product with an optional
+  badge and green outline. Cards are the theme's normal product cards, so sale prices, stock badges, star ratings
+  and Lawnmas price tags all keep working.
+{%- endcomment -%}
+{{ 'mlc-home.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-rating.css' | asset_url | stylesheet_tag }}
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+
+<section class="mlc mlc-products" style="--mlc-cols: {{ section.blocks.size | at_most: 4 | at_least: 2 }}; padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="mlc__wrap">
+    <div class="mlc__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<span class="mlc__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2 class="mlc__h2">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p class="mlc__lead">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a class="mlc__link" href="{{ section.settings.link_url | default: '/collections/all' }}">{{ section.settings.link_label }} →</a>
+      {%- endif -%}
+    </div>
+    <ul class="mlc-products__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        <li class="mlc-products__item{% if block.settings.highlight %} mlc-products__item--hl{% endif %}{% if block.settings.badge != blank %} mlc-products__item--badged{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.badge != blank -%}<span class="mlc-products__badge">{{ block.settings.badge }}</span>{%- endif -%}
+          {%- if p != blank -%}
+            {% render 'card-product',
+              card_product: p,
+              media_aspect_ratio: 'square',
+              image_shape: 'default',
+              show_secondary_image: false,
+              show_vendor: false,
+              show_rating: section.settings.show_rating,
+              skip_styles: true,
+              section_id: section.id,
+              quick_add: 'standard'
+            %}
+          {%- else -%}
+            {% render 'card-product', placeholder_image: 'product-1', skip_styles: true %}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "MLC product row",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "BEST SELLERS" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What Aussie lawns are buying" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all products" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "checkbox", "id": "show_rating", "label": "Show star ratings", "default": true },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "label": "Space below", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "badge", "label": "Badge", "info": "e.g. #1 BEST SELLER" },
+        { "type": "checkbox", "id": "highlight", "label": "Green outline", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "MLC product row", "blocks": [{ "type": "product" }, { "type": "product" }, { "type": "product" }, { "type": "product" }] }]
+}
+{% endschema %}

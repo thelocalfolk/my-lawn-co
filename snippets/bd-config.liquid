@@ -1,0 +1,46 @@
+{%- comment -%}
+  Boxing Day sale (26-28 Dec 2026): works out whether the sale is on and adds html.bd-on before first paint.
+  Dates, top bar copy and the on/off switch: Theme settings > "Boxing Day sale". Shows by itself between the dates.
+  Drives snippets/bd-bar.liquid (top bar) and sections/bd-hero.liquid (homepage hero).
+  PREVIEW outside the dates: add ?bd=1 to the URL, or open the theme editor.
+  The 30% discount itself is a Shopify automatic discount, not done here.
+{%- endcomment -%}
+{%- if settings.bd_enable -%}
+<style>
+  .bd-bar, .bd-hero { display: none; }
+  html.bd-on .bd-bar, html.bd-on .bd-hero { display: block; }
+  html.bd-on .mlc-hero, html.bd-on .utility-bar { display: none; }
+  .bd-bar { background: #71C27A; color: #0D301F; font-family: Inter, var(--font-body-family), sans-serif; }
+  .bd-bar__in { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 16px; padding: 10px 16px; color: #0D301F; font-size: 14px; line-height: 1.35; text-align: center; text-decoration: none; }
+  .bd-bar__text { font-weight: 800; }
+  .bd-bar__timer { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 749px) { .bd-bar__in { font-size: 13px; padding: 8px 12px; } }
+</style>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var start = Date.parse({{ settings.bd_start | json }});
+    var end = Date.parse({{ settings.bd_end | json }});
+    var preview = {{ request.design_mode | json }} === true;
+    if (/[?&]bd=1(&|$)/.test(location.search)) preview = true;
+    var now = Date.now();
+    if (preview) root.classList.add('bd-on');
+    else if (now >= start && now < end) root.classList.add('bd-on');
+    function tick() {
+      var left = Math.floor((end - Date.now()) / 1000);
+      if (left <= 0) { if (!preview) root.classList.remove('bd-on'); return; }
+      var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60);
+      var text = (d > 0 ? d + 'd ' : '') + h + 'h ' + m + 'm';
+      document.querySelectorAll('[data-bd-left]').forEach(function (el) { el.textContent = text; });
+      setTimeout(tick, 15000);
+    }
+    function init() {
+      if (root.classList.contains('bd-on')) { tick(); return; }
+      var wait = start - Date.now();
+      if (wait > 0 && wait < 864e5) setTimeout(function () { root.classList.add('bd-on'); tick(); }, wait);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>
+{%- endif -%}

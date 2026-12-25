@@ -76,6 +76,7 @@
       </div>
       {%- render 'bf-cart-extras', part: 'ship' -%}
       {%- render 'bf-cart-extras', part: 'vip' -%}
+      {%- render 'lm-cart' -%}
       <cart-drawer-items
         {% if cart == empty %}
           class=" is-empty"
@@ -120,7 +121,7 @@
 
                   <tbody role="rowgroup">
                     {%- for item in cart.items -%}
-                      {%- assign bf_gift = false -%}{%- if item.properties._bf_gift != blank -%}{%- assign bf_gift = true -%}{%- endif -%}
+                      {%- assign bf_gift = false -%}{%- if item.properties._bf_gift != blank or item.properties._lm_gift != blank -%}{%- assign bf_gift = true -%}{%- endif -%}
                       <tr id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item{% if bf_gift %} cart-item--bf-gift{% endif %}" role="row">
                         <td class="cart-item__media" role="cell" headers="CartDrawer-ColumnProductImage">
                           {% if item.image %}

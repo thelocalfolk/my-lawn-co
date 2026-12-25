@@ -1,0 +1,5 @@
+{%- comment -%}
+  12 Days of Lawnmas top bar: today's offer + countdown to midnight. Filled by assets/lawnmas.js.
+  Rendered right after <body> in layout/theme.liquid. Hidden outside 10-21 Dec.
+{%- endcomment -%}
+{%- if settings.lm_enable -%}<div class="lm-bar" data-lm-bar hidden></div>{%- endif -%}
