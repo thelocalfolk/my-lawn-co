@@ -1090,7 +1090,7 @@
         "product": "rescue-dog-wee-repair",
         "eyebrow": "OUR HERO PRODUCT",
         "heading": "RESCUE Dog Wee Repair",
-        "start_on_subscribe": true,
+        "start_on_subscribe": false,
         "default_plan": "8 Weeks",
         "sub_note": "Delivered every 6, 8 or 12 weeks. Skip or cancel anytime.",
         "note": "Most customers reorder around 8 weeks, which is why we suggest the 8-week plan."
